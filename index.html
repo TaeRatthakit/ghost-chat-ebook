@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '972193808757458');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=972193808757458&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ตั้งค่าแอด Facebook กันแชทผี — คู่มือที่เจ้าของธุรกิจต้องมี</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg:           #0a0a0a;
+  --bg-card:      #141414;
+  --accent:       #1877F2;
+  --accent2:      #0d5bc4;
+  --accent-light: #4a9fff;
+  --text:         #f0f0f0;
+  --muted:        #888;
+  --border:       #252525;
+  --success:      #22c55e;
+  --radius:       16px;
+  --radius-sm:    8px;
+  --font:         'Sarabun', sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.7;font-size:17px}
+.hidden{display:none!important}
+.container{max-width:840px;margin:0 auto;padding:0 20px}
+.center{text-align:center}
+.accent{color:var(--accent)}
+.grad-text{background:linear-gradient(135deg,var(--accent2),var(--accent-light));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+
+/* ===== TOP BAR ===== */
+.topbar{
+  background:linear-gradient(135deg,var(--accent2),var(--accent));
+  padding:10px 20px;text-align:center;font-weight:800;font-size:15px;color:#fff;
+  position:sticky;top:0;z-index:100;
+}
+
+/* ===== COUNTDOWN BANNER ===== */
+.countdown-banner{
+  background:#020d1f;
+  border-bottom:1px solid #0d3060;
+  padding:14px 20px;
+  text-align:center;
+  position:sticky;top:40px;z-index:99;
+}
+.countdown-label{font-size:14px;color:#7ab3ff;margin-bottom:4px;font-weight:600}
+.countdown-timer{
+  display:inline-flex;gap:8px;align-items:center;justify-content:center;
+}
+.cd-block{
+  background:#000;
+  border:1px solid var(--accent);
+  border-radius:8px;
+  padding:8px 14px;
+  min-width:64px;
+  text-align:center;
+}
+.cd-num{font-size:28px;font-weight:900;color:var(--accent-light);line-height:1;font-variant-numeric:tabular-nums}
+.cd-unit{font-size:10px;color:var(--muted);margin-top:2px;letter-spacing:1px}
+.cd-sep{font-size:24px;font-weight:900;color:var(--accent);line-height:1;margin-bottom:14px}
+
+/* ===== HERO ===== */
+.hero{padding:56px 20px 36px;text-align:center}
+.hero-badge{
+  display:inline-block;background:#020d1f;color:var(--accent-light);
+  border:1px solid var(--accent);padding:6px 18px;border-radius:999px;
+  font-size:13px;font-weight:700;margin-bottom:20px;letter-spacing:1px;
+}
+.hero h1{font-size:clamp(28px,6vw,52px);font-weight:900;line-height:1.15;margin-bottom:14px}
+.hero .subtitle{font-size:clamp(15px,3vw,20px);color:var(--muted);max-width:640px;margin:0 auto 36px}
+
+/* ===== BOOK COVER ===== */
+.book-wrap{display:flex;justify-content:center;margin:32px auto;perspective:1000px}
+.book{
+  width:270px;height:360px;
+  background:linear-gradient(135deg,#0d5bc4,#1877F2,#4a9fff);
+  border-radius:4px 16px 16px 4px;
+  box-shadow:-8px 0 20px rgba(0,0,0,.5),0 20px 60px rgba(24,119,242,.3),inset -4px 0 15px rgba(0,0,0,.3);
+  transform:rotateY(-15deg);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:28px 20px;text-align:center;cursor:pointer;
+  transition:transform .3s,box-shadow .3s;position:relative;overflow:hidden;
+}
+.book::before{content:'';position:absolute;left:0;top:0;width:12px;height:100%;background:rgba(0,0,0,.3);border-radius:4px 0 0 4px}
+.book::after{content:'fb';position:absolute;font-size:130px;font-weight:900;color:rgba(255,255,255,.07);top:-10px;right:-10px;line-height:1}
+.book:hover{transform:rotateY(-5deg) scale(1.03);box-shadow:-8px 0 30px rgba(0,0,0,.6),0 30px 80px rgba(24,119,242,.4)}
+.book-inner{position:relative;z-index:1;color:#fff}
+.book-tag{background:rgba(0,0,0,.35);padding:4px 12px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:2px;margin-bottom:12px;display:inline-block}
+.book-title{font-size:22px;font-weight:900;line-height:1.2;margin-bottom:6px;text-shadow:0 2px 8px rgba(0,0,0,.4)}
+.book-sub{font-size:13px;opacity:.85;margin-bottom:14px}
+.book-icon{font-size:56px;line-height:1;margin-bottom:6px}
+.book-count-label{font-size:14px;opacity:.9;font-weight:700;background:rgba(0,0,0,.3);padding:4px 10px;border-radius:999px}
+.book-hint{text-align:center;color:var(--muted);font-size:14px;margin-top:-10px;margin-bottom:28px;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:.5}50%{opacity:1}}
+
+/* ===== PRICE & BUTTONS ===== */
+.price-box{text-align:center;margin:28px 0}
+.price-old{font-size:17px;color:var(--muted);text-decoration:line-through;margin-bottom:4px}
+.price-new{font-size:52px;font-weight:900;line-height:1}
+.price-unit{font-size:20px;font-weight:600}
+.price-note{font-size:13px;color:var(--muted);margin-top:6px}
+
+.btn-buy{
+  display:block;width:100%;max-width:480px;margin:0 auto 10px;
+  padding:20px 32px;
+  background:linear-gradient(135deg,var(--accent2),var(--accent-light));
+  color:#fff;font-family:var(--font);font-size:21px;font-weight:800;
+  border:none;border-radius:var(--radius);cursor:pointer;
+  transition:transform .15s,box-shadow .15s;
+  box-shadow:0 8px 32px rgba(24,119,242,.4);
+  letter-spacing:.5px;
+}
+.btn-buy:hover{transform:translateY(-3px);box-shadow:0 16px 40px rgba(24,119,242,.55)}
+.btn-buy:active{transform:translateY(0)}
+.btn-sub{text-align:center;color:var(--muted);font-size:13px;margin-bottom:36px}
+
+/* ===== SECTIONS ===== */
+.section{padding:52px 20px}
+.section-alt{background:#0d0d0d}
+.section-title{font-size:clamp(22px,4vw,32px);font-weight:800;margin-bottom:28px;text-align:center}
+.section-subtitle{text-align:center;color:var(--muted);font-size:16px;margin-top:-16px;margin-bottom:32px}
+
+/* ===== IMAGE SECTION ===== */
+.img-section{padding:40px 20px;text-align:center}
+.img-slot{
+  max-width:720px;margin:0 auto;
+  border-radius:var(--radius);overflow:hidden;
+  box-shadow:0 8px 40px rgba(0,0,0,.4);
+}
+.img-slot img{width:100%;height:auto;display:block}
+.img-placeholder{
+  background:var(--bg-card);border:2px dashed var(--border);
+  border-radius:var(--radius);padding:60px 20px;color:var(--muted);text-align:center;
+  max-width:720px;margin:0 auto;
+}
+.img-placeholder-icon{font-size:48px;margin-bottom:12px}
+.img-caption{margin-top:16px;font-size:15px;color:var(--muted);font-style:italic}
+
+/* ===== TEXT BLOCK ===== */
+.text-block{
+  background:var(--bg-card);border:1px solid var(--border);
+  border-left:4px solid var(--accent);
+  border-radius:var(--radius);padding:28px;
+  max-width:720px;margin:0 auto 28px;
+  font-size:17px;line-height:1.8;
+}
+.text-block strong{color:var(--accent-light)}
+
+/* ===== BENEFIT CARDS ===== */
+.benefit-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin-top:24px}
+.benefit-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:24px 20px;text-align:center}
+.benefit-icon{font-size:36px;margin-bottom:12px}
+.benefit-title{font-weight:700;font-size:17px;margin-bottom:6px}
+.benefit-desc{font-size:14px;color:var(--muted);line-height:1.5}
+
+/* ===== INSIDE LIST ===== */
+.inside-list{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.inside-list{grid-template-columns:1fr}}
+.inside-list li{background:var(--bg-card);border:1px solid var(--border);border-left:3px solid var(--accent);padding:14px 16px;border-radius:var(--radius-sm);font-size:15px}
+.inside-list li::before{content:'✦ ';color:var(--accent-light);font-size:12px}
+
+/* ===== CTA BLOCK ===== */
+.cta-block{
+  background:linear-gradient(135deg,rgba(13,91,196,.15),rgba(74,159,255,.15));
+  border:1px solid rgba(24,119,242,.3);
+  border-radius:var(--radius);
+  padding:40px 28px;
+  text-align:center;
+  margin:40px 0;
+}
+.cta-block h3{font-size:clamp(20px,3.5vw,28px);font-weight:800;margin-bottom:10px}
+.cta-block p{color:var(--muted);font-size:16px;margin-bottom:24px;max-width:520px;margin-left:auto;margin-right:auto}
+
+/* ===== REVIEWS ===== */
+.review-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.review-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:20px}
+.review-stars{color:#f5af19;font-size:18px;margin-bottom:8px}
+.review-text{font-size:15px;line-height:1.6;margin-bottom:10px}
+.review-name{font-size:13px;color:var(--muted);font-weight:600}
+.review-img{width:44px;height:44px;border-radius:50%;background:var(--border);margin-bottom:12px;overflow:hidden}
+.review-img img{width:100%;height:100%;object-fit:cover}
+
+/* ===== FAQ ===== */
+.faq-item{border:1px solid var(--border);border-radius:var(--radius-sm);margin-bottom:10px;overflow:hidden}
+.faq-q{padding:16px 20px;font-weight:700;cursor:pointer;display:flex;justify-content:space-between;align-items:center;background:var(--bg-card);user-select:none}
+.faq-q:hover{background:#1e1e1e}
+.faq-a{padding:0 20px;max-height:0;overflow:hidden;transition:max-height .3s,padding .3s;font-size:15px;color:var(--muted);line-height:1.7;background:var(--bg-card)}
+.faq-item.open .faq-a{max-height:300px;padding:0 20px 16px}
+.faq-arrow{transition:transform .3s;font-size:12px}
+.faq-item.open .faq-arrow{transform:rotate(180deg)}
+
+/* ===== GUARANTEE ===== */
+.guarantee-box{background:var(--bg-card);border:2px solid var(--accent);border-radius:var(--radius);padding:28px;text-align:center;margin:40px 0}
+.guarantee-title{font-size:20px;font-weight:800;margin-bottom:8px;color:var(--accent-light)}
+.guarantee-text{font-size:15px;color:var(--muted)}
+
+/* ===== GHOST BADGE ===== */
+.ghost-problem{
+  background:#0a0a0a;border:1px solid #2a2a2a;border-radius:var(--radius);
+  padding:24px;margin:24px 0;display:flex;align-items:center;gap:16px;
+}
+.ghost-icon{font-size:48px;flex-shrink:0}
+.ghost-text{font-size:15px;color:var(--muted);line-height:1.7}
+.ghost-text strong{color:#ef4444}
+
+/* ===== STICKY BAR ===== */
+.sticky-buy{
+  position:fixed;bottom:0;left:0;right:0;
+  background:rgba(10,10,10,.96);border-top:1px solid var(--border);
+  backdrop-filter:blur(12px);padding:12px 20px;
+  display:flex;align-items:center;justify-content:center;gap:16px;
+  z-index:999;transform:translateY(100%);transition:transform .3s;
+}
+.sticky-buy.visible{transform:translateY(0)}
+.sticky-price{font-size:20px;font-weight:800;color:var(--accent-light)}
+.sticky-btn{
+  background:linear-gradient(135deg,var(--accent2),var(--accent-light));color:#fff;
+  font-family:var(--font);font-size:16px;font-weight:800;
+  padding:12px 28px;border:none;border-radius:999px;cursor:pointer;
+}
+.sticky-cd{font-size:14px;color:#7ab3ff;font-weight:600}
+
+/* ===== FOOTER ===== */
+.footer{border-top:1px solid var(--border);padding:32px 20px 100px;text-align:center;font-size:13px;color:var(--muted);line-height:1.8}
+
+/* ========================================================
+   PAGE 2: ORDER
+======================================================== */
+.order-page{min-height:100vh;background:var(--bg);padding:40px 20px}
+.order-header{text-align:center;margin-bottom:36px}
+.order-header h2{font-size:clamp(22px,5vw,34px);font-weight:800;margin-bottom:6px}
+.progress-bar{display:flex;justify-content:center;gap:0;margin-bottom:36px;max-width:400px;margin-left:auto;margin-right:auto}
+.progress-step{flex:1;text-align:center;position:relative}
+.progress-step::after{content:'';position:absolute;top:15px;left:50%;width:100%;height:2px;background:var(--border);z-index:0}
+.progress-step:last-child::after{display:none}
+.step-dot{width:30px;height:30px;border-radius:50%;background:var(--border);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;margin:0 auto 8px;position:relative;z-index:1}
+.step-dot.active{background:linear-gradient(135deg,var(--accent2),var(--accent-light));color:#fff}
+.step-label{font-size:12px;color:var(--muted)}
+.progress-step.active .step-label{color:var(--accent-light);font-weight:700}
+.payment-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:32px;max-width:520px;margin:0 auto 28px;text-align:center}
+.payment-title{font-size:20px;font-weight:800;margin-bottom:4px}
+.payment-amount{font-size:40px;font-weight:900;color:var(--accent-light);margin:10px 0}
+.qr-box{width:220px;height:220px;margin:20px auto;background:#fff;border-radius:12px;display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:0 0 0 4px var(--accent)}
+.qr-box img{width:100%;height:100%;object-fit:contain;display:block}
+.qr-placeholder{text-align:center;padding:20px;color:#999;font-size:13px}
+.promptpay-name{font-size:18px;font-weight:700;margin:8px 0 4px;color:var(--accent-light)}
+.promptpay-number{color:var(--muted);font-size:15px;margin-bottom:14px}
+.payment-note{background:#020d1f;border:1px solid #0d3060;border-radius:var(--radius-sm);padding:14px;font-size:14px;color:#7ab3ff;line-height:1.6;margin-top:14px;text-align:left}
+.slip-area{border:2px dashed var(--border);border-radius:var(--radius);padding:32px;text-align:center;cursor:pointer;transition:border-color .2s,background .2s;max-width:520px;margin:0 auto 28px;background:var(--bg-card)}
+.slip-area:hover{border-color:var(--accent);background:#020d1f}
+.slip-area input{display:none}
+.slip-icon{font-size:40px;margin-bottom:12px}
+.slip-title{font-weight:700;margin-bottom:4px}
+.slip-sub{font-size:14px;color:var(--muted)}
+#slip-preview{max-width:220px;margin:16px auto 0;border-radius:8px;display:none}
+.btn-submit{display:block;width:100%;max-width:520px;margin:0 auto;padding:20px;background:linear-gradient(135deg,var(--accent2),var(--accent-light));color:#fff;font-family:var(--font);font-size:19px;font-weight:800;border:none;border-radius:var(--radius);cursor:pointer;transition:transform .15s,box-shadow .15s;box-shadow:0 8px 32px rgba(24,119,242,.35)}
+.btn-submit:hover{transform:translateY(-2px)}
+.btn-submit:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.form-note-small{text-align:center;font-size:13px;color:var(--muted);margin-top:10px;max-width:520px;margin-left:auto;margin-right:auto}
+
+/* ========================================================
+   PAGE 3: THANK YOU
+======================================================== */
+.thankyou-page{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:40px 20px;text-align:center}
+.thankyou-card{background:var(--bg-card);border:1px solid var(--border);border-radius:24px;padding:48px 32px;max-width:540px;width:100%}
+.thankyou-icon{font-size:72px;margin-bottom:16px}
+.thankyou-title{font-size:clamp(24px,5vw,36px);font-weight:900;margin-bottom:12px}
+.thankyou-sub{font-size:16px;color:var(--muted);line-height:1.7;margin-bottom:28px}
+.delivery-box{background:#020d1f;border:1px solid #0d3060;border-radius:var(--radius);padding:20px;margin-bottom:20px;text-align:left}
+.delivery-title{font-weight:800;color:var(--accent-light);margin-bottom:8px;font-size:16px}
+.delivery-steps{list-style:none;font-size:15px;line-height:2;color:var(--muted)}
+.delivery-steps li::before{content:'✅ '}
+.btn-line{display:inline-block;background:#06c755;color:#fff;padding:14px 32px;border-radius:var(--radius);font-family:var(--font);font-weight:700;font-size:17px;text-decoration:none;border:none;cursor:pointer;transition:transform .15s}
+.btn-line:hover{transform:translateY(-2px)}
+
+@media(max-width:480px){
+  .payment-card{padding:20px}
+  .inside-list{grid-template-columns:1fr}
+  .sticky-buy{flex-wrap:wrap;gap:8px}
+}
+</style>
+
+<!-- Facebook Pixel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','YOUR_PIXEL_ID'); /* 👈 แก้ Pixel ID ตรงนี้ */
+fbq('track','PageView');
+</script>
+</head>
+<body>
+
+<!-- =====================================================
+     PAGE 1: SALES PAGE
+===================================================== -->
+<div id="page-sales">
+
+  <!-- TOP BAR -->
+  <div class="topbar">🚫👻 หยุดเสียเงินให้แชทผีวันนี้! — เปิดขายราคาพิเศษ 299 บาท เท่านั้น</div>
+
+  <!-- COUNTDOWN BANNER -->
+  <div class="countdown-banner">
+    <div class="countdown-label">⏰ ราคาพิเศษนี้หมดใน</div>
+    <div class="countdown-timer">
+      <div class="cd-block"><div class="cd-num" id="cd-h">00</div><div class="cd-unit">ชั่วโมง</div></div>
+      <div class="cd-sep">:</div>
+      <div class="cd-block"><div class="cd-num" id="cd-m">00</div><div class="cd-unit">นาที</div></div>
+      <div class="cd-sep">:</div>
+      <div class="cd-block"><div class="cd-num" id="cd-s">00</div><div class="cd-unit">วินาที</div></div>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-badge">📘 E-BOOK สำหรับเจ้าของธุรกิจที่ยิงแอด Facebook</div>
+
+      <h1><span class="grad-text">ตั้งค่าแอด Facebook</span><br>กันแชทผี 99%</h1>
+
+      <p class="subtitle">
+        คู่มือฉบับสมบูรณ์ที่ช่วยให้คุณ<br>
+        <strong>กรองลูกค้าจริงออกจากแชทผี — ลดค่าแอด เพิ่มยอดขาย</strong>
+      </p>
+
+      <!-- BOOK COVER -->
+      <div class="book-wrap">
+        <div class="book" onclick="goToOrder()" title="คลิกสั่งซื้อ">
+          <div class="book-inner">
+            <span class="book-tag">E-BOOK ฉบับเต็ม</span>
+            <div class="book-icon">🚫👻</div>
+            <div class="book-title">ตั้งค่าแอด Facebook<br>กันแชทผี</div>
+            <div class="book-sub">คู่มือกรองลูกค้าจริง</div>
+            <div class="book-count-label">ระบบกันแชทผี 99%</div>
+          </div>
+        </div>
+      </div>
+      <p class="book-hint">👆 คลิกที่รูปปกเพื่อสั่งซื้อ</p>
+
+      <!-- PRICE -->
+      <div class="price-box">
+        <div class="price-old">ราคาปกติ 590 บาท</div>
+        <div class="price-new grad-text">299 <span class="price-unit">บาท</span></div>
+        <div class="price-note">ชำระครั้งเดียว • ไม่มีค่าต่ออายุ • รับทันที</div>
+      </div>
+
+      <button class="btn-buy" onclick="goToOrder()">🛒 สั่งซื้อตอนนี้ — 299 บาท</button>
+      <p class="btn-sub">🔒 ชำระผ่าน PromptPay • ปลอดภัย 100%</p>
+    </div>
+  </section>
+
+  <!-- SECTION: รูปภาพที่ 1 -->
+  <div class="img-section">
+    <div class="container">
+      <div class="img-slot">
+        <img src="data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='720' height='420' viewBox='0 0 720 420'%3E%3Crect width='720' height='420' fill='%23141414' rx='16'/%3E%3Crect x='0' y='0' width='720' height='4' rx='2' fill='url(%23g1)'/%3E%3Cdefs%3E%3ClinearGradient id='g1' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%230d5bc4'/%3E%3Cstop offset='1' stop-color='%234a9fff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='24' y='24' width='672' height='48' rx='10' fill='%231a1a1a'/%3E%3Ccircle cx='48' cy='48' r='12' fill='%231877F2'/%3E%3Ctext x='65' y='54' font-family='sans-serif' font-size='15' font-weight='bold' fill='%234a9fff'%3EFacebook Ads Manager — ผลลัพธ์หลังตั้งค่ากันแชทผี%3C/text%3E%3Crect x='24' y='90' width='156' height='110' rx='10' fill='%230d0d0d' stroke='%23252525' stroke-width='1'/%3E%3Ctext x='102' y='118' font-family='sans-serif' font-size='11' fill='%23888' text-anchor='middle'%3Eต้นทุนต่อแชท%3C/text%3E%3Ctext x='102' y='148' font-family='sans-serif' font-size='28' font-weight='bold' fill='%2322c55e' text-anchor='middle'%3E฿38%3C/text%3E%3Ctext x='102' y='170' font-family='sans-serif' font-size='11' fill='%2322c55e' text-anchor='middle'%3E▼ ลดลง 52%%3C/text%3E%3Ctext x='102' y='190' font-family='sans-serif' font-size='10' fill='%23555' text-anchor='middle'%3Eจากเดิม ฿79%3C/text%3E%3Crect x='196' y='90' width='156' height='110' rx='10' fill='%230d0d0d' stroke='%23252525' stroke-width='1'/%3E%3Ctext x='274' y='118' font-family='sans-serif' font-size='11' fill='%23888' text-anchor='middle'%3Eอัตราปิดการขาย%3C/text%3E%3Ctext x='274' y='148' font-family='sans-serif' font-size='28' font-weight='bold' fill='%234a9fff' text-anchor='middle'%3E68%%3C/text%3E%3Ctext x='274' y='170' font-family='sans-serif' font-size='11' fill='%234a9fff' text-anchor='middle'%3E▲ เพิ่มขึ้น 3.2x%3C/text%3E%3Ctext x='274' y='190' font-family='sans-serif' font-size='10' fill='%23555' text-anchor='middle'%3Eจากเดิม 21%%3C/text%3E%3Crect x='368' y='90' width='156' height='110' rx='10' fill='%230d0d0d' stroke='%23252525' stroke-width='1'/%3E%3Ctext x='446' y='118' font-family='sans-serif' font-size='11' fill='%23888' text-anchor='middle'%3Eแชทผี%3C/text%3E%3Ctext x='446' y='148' font-family='sans-serif' font-size='28' font-weight='bold' fill='%23ef4444' text-anchor='middle'%3E8%%3C/text%3E%3Ctext x='446' y='170' font-family='sans-serif' font-size='11' fill='%2322c55e' text-anchor='middle'%3E▼ ลดจาก 74%%3C/text%3E%3Ctext x='446' y='190' font-family='sans-serif' font-size='10' fill='%23555' text-anchor='middle'%3Eหลังตั้งค่า 7 วัน%3C/text%3E%3Crect x='540' y='90' width='156' height='110' rx='10' fill='%230d0d0d' stroke='%23252525' stroke-width='1'/%3E%3Ctext x='618' y='118' font-family='sans-serif' font-size='11' fill='%23888' text-anchor='middle'%3EROAS%3C/text%3E%3Ctext x='618' y='148' font-family='sans-serif' font-size='28' font-weight='bold' fill='%23f5af19' text-anchor='middle'%3E4.8x%3C/text%3E%3Ctext x='618' y='170' font-family='sans-serif' font-size='11' fill='%23f5af19' text-anchor='middle'%3E▲ เพิ่มขึ้น%3C/text%3E%3Ctext x='618' y='190' font-family='sans-serif' font-size='10' fill='%23555' text-anchor='middle'%3Eจากเดิม 1.9x%3C/text%3E%3Crect x='24' y='220' width='672' height='170' rx='10' fill='%230d0d0d' stroke='%23252525' stroke-width='1'/%3E%3Ctext x='44' y='248' font-family='sans-serif' font-size='12' fill='%23666'%3Eต้นทุนต่อแชท (รายวัน)%3C/text%3E%3Cline x1='44' y1='360' x2='676' y2='360' stroke='%23252525' stroke-width='1'/%3E%3Cline x1='44' y1='340' x2='676' y2='340' stroke='%231a1a1a' stroke-width='1'/%3E%3Cline x1='44' y1='310' x2='676' y2='310' stroke='%231a1a1a' stroke-width='1'/%3E%3Cline x1='44' y1='280' x2='676' y2='280' stroke='%231a1a1a' stroke-width='1'/%3E%3Cpolyline points='60,340 130,338 200,330 270,300 340,270 380,240 420,230 480,220 540,215 600,210 650,200' fill='none' stroke='%23ef4444' stroke-width='2' opacity='0.5'/%3E%3Cpolyline points='60,340 130,338 200,336 270,332 340,300 380,270 420,255 480,248 540,242 600,238 650,235' fill='none' stroke='%234a9fff' stroke-width='2.5' stroke-dasharray='0'/%3E%3Ccircle cx='650' cy='235' r='5' fill='%234a9fff'/%3E%3Ctext x='656' y='232' font-family='sans-serif' font-size='10' fill='%234a9fff'%3E฿38%3C/text%3E%3Cline x1='370' y1='225' x2='370' y2='370' stroke='%231877F2' stroke-width='1' stroke-dasharray='4,4'/%3E%3Ctext x='372' y='238' font-family='sans-serif' font-size='10' fill='%231877F2'%3Eเริ่มใช้คู่มือ%3C/text%3E%3C/svg%3E" alt="ผลลัพธ์หลังตั้งค่ากันแชทผี" style="width:100%;height:auto;display:block">
+      </div>
+      <p class="img-caption">⬆️ แทนที่รูปนี้ด้วยผลลัพธ์จริงของคุณ — ตัวอย่างผลลัพธ์จากเจ้าของธุรกิจที่ใช้ระบบกันแชทผีนี้</p>
+    </div>
+  </div>
+
+  <!-- TEXT BLOCK -->
+  <section class="section">
+    <div class="container">
+      <div class="text-block">
+        คุณเคยยิงแอด Facebook แล้วมีคนทัก "ราคาเท่าไหร่?" แต่พอบอกราคา — <strong>หายไปเลย</strong> ไม่ตอบ ไม่ซื้อ มีแต่แชทผี<br><br>
+        <strong>นั่นคือเงินของคุณที่หายไปกับแอดที่ดึงคนผิดกลุ่มเข้ามา</strong><br><br>
+        คู่มือเล่มนี้จะสอนให้คุณตั้งค่า Audience, Ad Copy และ Campaign Structure ที่กรองเฉพาะคนที่ "พร้อมซื้อ" จริงๆ เข้ามาในกล่องแชทของคุณ
+      </div>
+    </div>
+  </section>
+
+  <!-- GHOST PROBLEMS -->
+  <section class="section section-alt">
+    <div class="container">
+      <h2 class="section-title">คุณเจอปัญหานี้ไหม?</h2>
+      <div class="ghost-problem">
+        <div class="ghost-icon">👻</div>
+        <div class="ghost-text">แชทเข้ามาเต็มกล่อง แต่<strong> ไม่มีใครซื้อ</strong> — ถามราคาแล้วหาย ทักมาแล้วไม่ตอบ</div>
+      </div>
+      <div class="ghost-problem">
+        <div class="ghost-icon">💸</div>
+        <div class="ghost-text">ค่าแอดสูงขึ้นทุกวัน แต่<strong> ยอดขายไม่เพิ่ม</strong> — เสียเงินไปกับคนที่ไม่มีเจตนาซื้อ</div>
+      </div>
+      <div class="ghost-problem">
+        <div class="ghost-icon">😤</div>
+        <div class="ghost-text">ตั้งค่าแอดไม่เป็น<strong> ไม่รู้จะ Exclude ใครออก</strong> — ไม่รู้ว่า Audience ที่ตั้งดึงคนผิดกลุ่มหรือเปล่า</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA #2 กลางหน้า -->
+  <div class="container">
+    <div class="cta-block">
+      <h3>🚫 หยุดจ่ายค่าแอดให้แชทผีวันนี้</h3>
+      <p>ทุก 1 บาทที่เสียกับแชทผี = เงินที่ควรไปถึงลูกค้าจริง</p>
+      <button class="btn-buy" style="margin:0 auto" onclick="goToOrder()">
+        ✅ รับคู่มือกันแชทผีตอนนี้ — เพียง 299 บาท
+      </button>
+    </div>
+  </div>
+
+  <!-- BENEFITS -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">ทำไมต้องมีเล่มนี้?</h2>
+      <div class="benefit-grid">
+        <div class="benefit-card">
+          <div class="benefit-icon">🎯</div>
+          <div class="benefit-title">ตั้งค่า Audience ได้แม่น</div>
+          <div class="benefit-desc">รู้จัก Exclusion ที่ใช่ กรองคนไม่ซื้อออก ดึงเฉพาะคนพร้อมซื้อ</div>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-icon">✍️</div>
+          <div class="benefit-title">Ad Copy กรองลูกค้าในตัว</div>
+          <div class="benefit-desc">เขียนโฆษณาให้คนไม่ซื้อ "ข้ามไป" เอง — เหลือแต่คนพร้อมจ่าย</div>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-icon">📊</div>
+          <div class="benefit-title">วัดผล & ปรับได้เอง</div>
+          <div class="benefit-desc">รู้ว่า Metric ไหนที่ต้องดู เพื่อตรวจว่าแอดดึงคนจริงหรือแชทผี</div>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-icon">⚡</div>
+          <div class="benefit-title">ประหยัดค่าแอดได้ทันที</div>
+          <div class="benefit-desc">ตั้งค่าตามในเล่ม เห็นผลภายใน 3–7 วัน คุณภาพแชทดีขึ้นชัดเจน</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT'S INSIDE -->
+  <section class="section section-alt">
+    <div class="container">
+      <h2 class="section-title">ข้างในมีอะไรบ้าง?</h2>
+      <ul class="inside-list">
+        <li>บทที่ 1: ทำความเข้าใจแชทผีคืออะไร & เกิดจากอะไร</li>
+        <li>บทที่ 2: ตั้งค่า Audience ให้แม่น — ใครควรเห็นแอด</li>
+        <li>บทที่ 3: Exclusion ที่ต้องทำก่อนยิงแอดทุกครั้ง</li>
+        <li>บทที่ 4: เขียน Ad Copy ที่กรองลูกค้าผิดออกเอง</li>
+        <li>บทที่ 5: ตั้งค่า Budget & Bidding ให้ได้คนจริง</li>
+        <li>บทที่ 6: วิเคราะห์ Metrics — รู้ว่าแอดดีหรือดึงผี</li>
+        <li>บทที่ 7: Retargeting ที่โฟกัสเฉพาะคนสนใจจริง</li>
+        <li>บทที่ 8: Checklist ก่อนกด Publish ทุกครั้ง</li>
+        <li>BONUS: Template Ad Copy กันแชทผี 10 แบบ</li>
+        <li>BONUS: สูตร Audience Structure แบบ Step-by-Step</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- SECTION: รูปภาพที่ 2 -->
+  <div class="img-section" style="background:#0d0d0d">
+    <div class="container">
+      <h2 class="section-title" style="margin-bottom:20px">ตัวอย่างเนื้อหาในเล่ม</h2>
+      <div class="img-slot">
+        <img src="data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='720' height='460' viewBox='0 0 720 460'%3E%3Crect width='720' height='460' fill='%23141414' rx='16'/%3E%3Crect x='0' y='0' width='720' height='4' rx='2' fill='url(%23gb)'/%3E%3Cdefs%3E%3ClinearGradient id='gb' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%230d5bc4'/%3E%3Cstop offset='1' stop-color='%234a9fff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='24' y='24' width='320' height='412' rx='12' fill='%230d0d0d' stroke='%23252525' stroke-width='1'/%3E%3Crect x='24' y='24' width='320' height='40' rx='12' fill='%231877F2' opacity='0.15'/%3E%3Ctext x='44' y='50' font-family='sans-serif' font-size='13' font-weight='bold' fill='%234a9fff'%3Eบทที่ 3: Exclusion ที่ต้องทำ%3C/text%3E%3Crect x='44' y='80' width='200' height='8' rx='4' fill='%23252525'/%3E%3Crect x='44' y='96' width='260' height='6' rx='3' fill='%231e1e1e'/%3E%3Crect x='44' y='110' width='240' height='6' rx='3' fill='%231e1e1e'/%3E%3Crect x='44' y='124' width='220' height='6' rx='3' fill='%231e1e1e'/%3E%3Crect x='44' y='148' width='160' height='7' rx='3' fill='%231877F2' opacity='0.6'/%3E%3Crect x='44' y='164' width='280' height='5' rx='2' fill='%231e1e1e'/%3E%3Crect x='44' y='177' width='260' height='5' rx='2' fill='%231e1e1e'/%3E%3Crect x='44' y='190' width='270' height='5' rx='2' fill='%231e1e1e'/%3E%3Crect x='44' y='203' width='240' height='5' rx='2' fill='%231e1e1e'/%3E%3Crect x='44' y='224' width='280' height='60' rx='8' fill='%231877F2' opacity='0.08' stroke='%231877F2' stroke-width='1' stroke-opacity='0.2'/%3E%3Ctext x='54' y='244' font-family='sans-serif' font-size='11' fill='%234a9fff'%3E💡 เคล็ดลับ: Exclude Custom Audience%3C/text%3E%3Crect x='54' y='252' width='240' height='5' rx='2' fill='%231e1e1e'/%3E%3Crect x='54' y='264' width='200' height='5' rx='2' fill='%231e1e1e'/%3E%3Crect x='44' y='304' width='120' height='7' rx='3' fill='%231877F2' opacity='0.6'/%3E%3Crect x='44' y='320' width='280' height='5' rx='2' fill='%231e1e1e'/%3E%3Crect x='44' y='333' width='260' height='5' rx='2' fill='%231e1e1e'/%3E%3Crect x='44' y='346' width='270' height='5' rx='2' fill='%231e1e1e'/%3E%3Crect x='44' y='380' width='280' height='40' rx='8' fill='%230a2040' stroke='%230d3060'/%3E%3Ctext x='54' y='396' font-family='sans-serif' font-size='10' fill='%237ab3ff'%3E✦ Exclude: ผู้ชมที่คลิกแต่ไม่ซื้อใน 90 วัน%3C/text%3E%3Ctext x='54' y='412' font-family='sans-serif' font-size='10' fill='%237ab3ff'%3E✦ Exclude: Page Like ที่ไม่ Engage%3C/text%3E%3Crect x='376' y='24' width='320' height='412' rx='12' fill='%230d0d0d' stroke='%23252525' stroke-width='1'/%3E%3Crect x='376' y='24' width='320' height='40' rx='12' fill='%231877F2' opacity='0.15'/%3E%3Ctext x='396' y='50' font-family='sans-serif' font-size='13' font-weight='bold' fill='%234a9fff'%3Eบทที่ 4: Ad Copy กรองผีในตัว%3C/text%3E%3Crect x='396' y='80' width='200' height='8' rx='4' fill='%23252525'/%3E%3Crect x='396' y='96' width='280' height='6' rx='3' fill='%231e1e1e'/%3E%3Crect x='396' y='110' width='260' height='6' rx='3' fill='%231e1e1e'/%3E%3Crect x='396' y='130' width='280' height='80' rx='8' fill='%230a1a0a' stroke='%2322c55e' stroke-width='1' stroke-opacity='0.4'/%3E%3Ctext x='406' y='150' font-family='sans-serif' font-size='10' fill='%2322c55e'%3E✅ Hook ที่ดี: กรองผีออกได้%3C/text%3E%3Crect x='406' y='158' width='240' height='5' rx='2' fill='%231e1e1e'/%3E%3Crect x='406' y='170' width='220' height='5' rx='2' fill='%231e1e1e'/%3E%3Crect x='406' y='182' width='230' height='5' rx='2' fill='%231e1e1e'/%3E%3Crect x='396' y='224' width='280' height='80' rx='8' fill='%231a0a0a' stroke='%23ef4444' stroke-width='1' stroke-opacity='0.4'/%3E%3Ctext x='406' y='244' font-family='sans-serif' font-size='10' fill='%23ef4444'%3E❌ Hook ที่ผิด: ดึงแชทผีเข้ามา%3C/text%3E%3Crect x='406' y='252' width='240' height='5' rx='2' fill='%231e1e1e'/%3E%3Crect x='406' y='264' width='220' height='5' rx='2' fill='%231e1e1e'/%3E%3Crect x='406' y='276' width='230' height='5' rx='2' fill='%231e1e1e'/%3E%3Crect x='396' y='320' width='260' height='5' rx='2' fill='%231e1e1e'/%3E%3Crect x='396' y='333' width='240' height='5' rx='2' fill='%231e1e1e'/%3E%3Crect x='396' y='346' width='250' height='5' rx='2' fill='%231e1e1e'/%3E%3Crect x='396' y='380' width='280' height='40' rx='8' fill='%230a2040' stroke='%230d3060'/%3E%3Ctext x='406' y='396' font-family='sans-serif' font-size='10' fill='%237ab3ff'%3E💡 Template พร้อมใช้ 20 แบบ%3C/text%3E%3Ctext x='406' y='412' font-family='sans-serif' font-size='10' fill='%237ab3ff'%3Eในบทโบนัส — Copy ได้เลย%3C/text%3E%3C/svg%3E" alt="ตัวอย่างเนื้อหาในเล่ม" style="width:100%;height:auto;display:block">
+      </div>
+      <p class="img-caption">⬆️ แทนที่รูปนี้ด้วยหน้าจริงจาก E-book — ตัวอย่างเนื้อหาจริงจาก E-book ตั้งค่าแอด Facebook กันแชทผี</p>
+    </div>
+  </div>
+
+  <!-- TESTIMONIALS -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">ลูกค้าพูดว่าอะไร?</h2>
+      <p class="section-subtitle">รีวิวจริงจากลูกค้าที่ใช้งานแล้ว</p>
+      <div class="review-grid">
+        <div class="review-card">
+          <div class="review-img"><img src="data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'%3E%3Ccircle cx='22' cy='22' r='22' fill='%231877F2'/%3E%3Ccircle cx='22' cy='18' r='8' fill='%23fff' opacity='0.9'/%3E%3Cellipse cx='22' cy='38' rx='13' ry='9' fill='%23fff' opacity='0.9'/%3E%3Ctext x='22' y='22' font-family='sans-serif' font-size='14' font-weight='bold' fill='%231877F2' text-anchor='middle' dominant-baseline='middle'%3Eน%3C/text%3E%3C/svg%3E" alt="คุณแนน"></div>
+          <div class="review-stars">★★★★★</div>
+          <div class="review-text">"ก่อนหน้านี้ค่าต่อแชทอยู่ที่ 80 บาท แต่ไม่ค่อยมีคนซื้อ พอตั้งค่าตามเล่มนี้ ค่าต่อแชทขึ้นมาหน่อย แต่คนที่ทักซื้อแทบทุกคน!"</div>
+          <div class="review-name">คุณแนน — ขายอาหารเสริม กรุงเทพฯ</div>
+        </div>
+        <div class="review-card">
+          <div class="review-img"><img src="data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'%3E%3Ccircle cx='22' cy='22' r='22' fill='%2322c55e'/%3E%3Ccircle cx='22' cy='18' r='8' fill='%23fff' opacity='0.9'/%3E%3Cellipse cx='22' cy='38' rx='13' ry='9' fill='%23fff' opacity='0.9'/%3E%3Ctext x='22' y='22' font-family='sans-serif' font-size='14' font-weight='bold' fill='%2322c55e' text-anchor='middle' dominant-baseline='middle'%3Eต%3C/text%3E%3C/svg%3E" alt="คุณต้อม"></div>
+          <div class="review-stars">★★★★★</div>
+          <div class="review-text">"แชทผีหายไปมาก 80% เลย ก่อนหน้ามีคนทักแต่ไม่ซื้อเยอะมาก ตอนนี้แชทน้อยลงแต่ปิดได้หมดเลย คุ้มมากกับ 299 บาท"</div>
+          <div class="review-name">คุณต้อม — เจ้าของร้านออนไลน์ เชียงใหม่</div>
+        </div>
+        <div class="review-card">
+          <div class="review-img"><img src="data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'%3E%3Ccircle cx='22' cy='22' r='22' fill='%23f5af19'/%3E%3Ccircle cx='22' cy='18' r='8' fill='%23fff' opacity='0.9'/%3E%3Cellipse cx='22' cy='38' rx='13' ry='9' fill='%23fff' opacity='0.9'/%3E%3Ctext x='22' y='22' font-family='sans-serif' font-size='14' font-weight='bold' fill='%23c47d00' text-anchor='middle' dominant-baseline='middle'%3Eน%3C/text%3E%3C/svg%3E" alt="คุณนิด"></div>
+          <div class="review-stars">★★★★★</div>
+          <div class="review-text">"อ่านแล้วเข้าใจเลยว่าที่แอดแพงขึ้นเพราะ Audience ตั้งกว้างเกินไป ปรับตามเล่มแล้วประหยัดค่าแอดไปได้เยอะมาก"</div>
+          <div class="review-name">คุณนิด — Coach ออนไลน์</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION: รูปภาพที่ 3 -->
+  <div class="img-section" style="background:#0d0d0d">
+    <div class="container">
+      <h2 class="section-title" style="margin-bottom:20px">📊 ผลลัพธ์จริงจากลูกค้า</h2>
+      <div class="img-slot">
+        <img src="data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='720' height='440' viewBox='0 0 720 440'%3E%3Crect width='720' height='440' fill='%23141414' rx='16'/%3E%3Crect x='0' y='0' width='720' height='4' rx='2' fill='url(%23gc)'/%3E%3Cdefs%3E%3ClinearGradient id='gc' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%2322c55e'/%3E%3Cstop offset='1' stop-color='%234a9fff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='24' y='24' width='215' height='390' rx='12' fill='%230d0d0d' stroke='%23252525'/%3E%3Crect x='36' y='36' width='191' height='32' rx='8' fill='%231877F2' opacity='0.15'/%3E%3Ccircle cx='52' cy='52' r='10' fill='%231877F2'/%3E%3Ctext x='67' y='56' font-family='sans-serif' font-size='11' font-weight='bold' fill='%234a9fff'%3EMessenger%3C/text%3E%3Crect x='36' y='80' width='140' height='36' rx='8' fill='%23252525'/%3E%3Ctext x='46' y='96' font-family='sans-serif' font-size='10' fill='%23ccc'%3Eราคาเท่าไหร่คะ?%3C/text%3E%3Ctext x='46' y='110' font-family='sans-serif' font-size='9' fill='%23666'%3E10:23 น.%3C/text%3E%3Crect x='76' y='128' width='150' height='46' rx='8' fill='%231877F2' opacity='0.3'/%3E%3Ctext x='86' y='144' font-family='sans-serif' font-size='10' fill='%234a9fff'%3E299 บาทค่ะ — รับ E-book%3C/text%3E%3Ctext x='86' y='158' font-family='sans-serif' font-size='10' fill='%234a9fff'%3Eทันทีหลังชำระ ✅%3C/text%3E%3Ctext x='86' y='170' font-family='sans-serif' font-size='9' fill='%23666'%3E10:24 น.%3C/text%3E%3Crect x='36' y='186' width='155' height='36' rx='8' fill='%23252525'/%3E%3Ctext x='46' y='202' font-family='sans-serif' font-size='10' fill='%23ccc'%3Eโอนแล้วนะคะ 🙏%3C/text%3E%3Ctext x='46' y='216' font-family='sans-serif' font-size='9' fill='%23666'%3E10:31 น.%3C/text%3E%3Crect x='36' y='234' width='191' height='28' rx='6' fill='%230a1a0a' stroke='%2322c55e' stroke-width='1'/%3E%3Ctext x='46' y='252' font-family='sans-serif' font-size='10' fill='%2322c55e'%3E✅ ปิดการขายได้ — ไม่มีผี!%3C/text%3E%3Crect x='36' y='278' width='191' height='110' rx='8' fill='%230a0a0a' stroke='%23252525'/%3E%3Ctext x='131' y='302' font-family='sans-serif' font-size='11' fill='%23666' text-anchor='middle'%3Eสัปดาห์นี้%3C/text%3E%3Ctext x='131' y='326' font-family='sans-serif' font-size='24' font-weight='bold' fill='%2322c55e' text-anchor='middle'%3E12/14%3C/text%3E%3Ctext x='131' y='346' font-family='sans-serif' font-size='10' fill='%23888' text-anchor='middle'%3Eแชทที่ปิดได้%3C/text%3E%3Ctext x='131' y='370' font-family='sans-serif' font-size='11' fill='%234a9fff' text-anchor='middle'%3E86%% Close Rate%3C/text%3E%3Crect x='259' y='24' width='215' height='390' rx='12' fill='%230d0d0d' stroke='%23252525'/%3E%3Crect x='271' y='36' width='191' height='32' rx='8' fill='%231877F2' opacity='0.15'/%3E%3Ccircle cx='287' cy='52' r='10' fill='%231877F2'/%3E%3Ctext x='302' y='56' font-family='sans-serif' font-size='11' font-weight='bold' fill='%234a9fff'%3EAds Manager%3C/text%3E%3Ctext x='271' y='96' font-family='sans-serif' font-size='10' fill='%23888'%3Eก่อนใช้คู่มือ%3C/text%3E%3Crect x='271' y='104' width='191' height='50' rx='6' fill='%231a0a0a' stroke='%23ef4444' stroke-width='1' stroke-opacity='0.5'/%3E%3Ctext x='281' y='122' font-family='sans-serif' font-size='10' fill='%23ef4444'%3Eต้นทุนต่อแชท: ฿92%3C/text%3E%3Ctext x='281' y='138' font-family='sans-serif' font-size='10' fill='%23ef4444'%3Eแชทผี: 78%%3C/text%3E%3Ctext x='281' y='152' font-family='sans-serif' font-size='10' fill='%23666'%3Eยอดขาย/วัน: 1-2 ออเดอร์%3C/text%3E%3Ctext x='271' y='178' font-family='sans-serif' font-size='10' fill='%23888'%3Eหลังใช้คู่มือ (7 วัน)%3C/text%3E%3Crect x='271' y='186' width='191' height='50' rx='6' fill='%230a1a0a' stroke='%2322c55e' stroke-width='1' stroke-opacity='0.5'/%3E%3Ctext x='281' y='204' font-family='sans-serif' font-size='10' fill='%2322c55e'%3Eต้นทุนต่อแชท: ฿41%3C/text%3E%3Ctext x='281' y='220' font-family='sans-serif' font-size='10' fill='%2322c55e'%3Eแชทผี: 9%%3C/text%3E%3Ctext x='281' y='234' font-family='sans-serif' font-size='10' fill='%2322c55e'%3Eยอดขาย/วัน: 6-8 ออเดอร์%3C/text%3E%3Crect x='271' y='256' width='191' height='130' rx='8' fill='%230a0a0a' stroke='%23252525'/%3E%3Ctext x='366' y='280' font-family='sans-serif' font-size='10' fill='%23666' text-anchor='middle'%3Eประหยัดค่าแอดต่อเดือน%3C/text%3E%3Ctext x='366' y='318' font-family='sans-serif' font-size='32' font-weight='bold' fill='%2322c55e' text-anchor='middle'%3E฿8,400%3C/text%3E%3Ctext x='366' y='342' font-family='sans-serif' font-size='11' fill='%23888' text-anchor='middle'%3Eลดค่าแอดจาก ฿18,400%3C/text%3E%3Ctext x='366' y='358' font-family='sans-serif' font-size='11' fill='%23888' text-anchor='middle'%3Eเหลือ ฿10,000 — ยอดขายเท่าเดิม%3C/text%3E%3Crect x='494' y='24' width='202' height='390' rx='12' fill='%230d0d0d' stroke='%23252525'/%3E%3Ctext x='595' y='64' font-family='sans-serif' font-size='30' text-anchor='middle'%3E⭐%3C/text%3E%3Ctext x='595' y='90' font-family='sans-serif' font-size='12' font-weight='bold' fill='%23f0f0f0' text-anchor='middle'%3Eรีวิวจากลูกค้าจริง%3C/text%3E%3Crect x='506' y='104' width='178' height='88' rx='8' fill='%230a0a0a' stroke='%23252525'/%3E%3Ccircle cx='522' cy='120' r='10' fill='%231877F2'/%3E%3Ctext x='536' y='124' font-family='sans-serif' font-size='11' font-weight='bold' fill='%23f0f0f0'%3Eคุณแนน%3C/text%3E%3Ctext x='536' y='136' font-family='sans-serif' font-size='9' fill='%23666'%3Eขายอาหารเสริม%3C/text%3E%3Ctext x='506' y='154' font-family='sans-serif' font-size='13' fill='%23f5af19'%3E★★★★★%3C/text%3E%3Crect x='506' y='164' width='178' height='5' rx='2' fill='%231e1e1e'/%3E%3Crect x='506' y='176' width='160' height='5' rx='2' fill='%231e1e1e'/%3E%3Ctext x='614' y='186' font-family='sans-serif' font-size='10' fill='%2322c55e' text-anchor='end'%3Eแชทผี -80%%3C/text%3E%3Crect x='506' y='204' width='178' height='88' rx='8' fill='%230a0a0a' stroke='%23252525'/%3E%3Ccircle cx='522' cy='220' r='10' fill='%2322c55e'/%3E%3Ctext x='536' y='224' font-family='sans-serif' font-size='11' font-weight='bold' fill='%23f0f0f0'%3Eคุณต้อม%3C/text%3E%3Ctext x='536' y='236' font-family='sans-serif' font-size='9' fill='%23666'%3Eร้านออนไลน์ เชียงใหม่%3C/text%3E%3Ctext x='506' y='254' font-family='sans-serif' font-size='13' fill='%23f5af19'%3E★★★★★%3C/text%3E%3Crect x='506' y='264' width='178' height='5' rx='2' fill='%231e1e1e'/%3E%3Crect x='506' y='276' width='155' height='5' rx='2' fill='%231e1e1e'/%3E%3Ctext x='614' y='286' font-family='sans-serif' font-size='10' fill='%2322c55e' text-anchor='end'%3Eคุ้มมาก%3C/text%3E%3Crect x='506' y='304' width='178' height='88' rx='8' fill='%230a0a0a' stroke='%23252525'/%3E%3Ccircle cx='522' cy='320' r='10' fill='%23f5af19'/%3E%3Ctext x='536' y='324' font-family='sans-serif' font-size='11' font-weight='bold' fill='%23f0f0f0'%3Eคุณนิด%3C/text%3E%3Ctext x='536' y='336' font-family='sans-serif' font-size='9' fill='%23666'%3ECoach ออนไลน์%3C/text%3E%3Ctext x='506' y='354' font-family='sans-serif' font-size='13' fill='%23f5af19'%3E★★★★★%3C/text%3E%3Crect x='506' y='364' width='178' height='5' rx='2' fill='%231e1e1e'/%3E%3Crect x='506' y='376' width='155' height='5' rx='2' fill='%231e1e1e'/%3E%3Ctext x='614' y='386' font-family='sans-serif' font-size='10' fill='%234a9fff' text-anchor='end'%3Eประหยัดค่าแอด%3C/text%3E%3C/svg%3E" alt="ผลลัพธ์จริงจากลูกค้า" style="width:100%;height:auto;display:block">
+      </div>
+      <p class="img-caption">⬆️ แทนที่รูปนี้ด้วย screenshot จริงจากลูกค้าของคุณ</p>
+    </div>
+  </div>
+
+  <!-- GUARANTEE -->
+  <div class="container">
+    <div class="guarantee-box">
+      <div class="guarantee-title">มั่นใจในคุณภาพ</div>
+      <div class="guarantee-text">
+        🛡️ E-book นี้ผ่านการทดสอบจากเจ้าของธุรกิจที่ยิงแอด Facebook กว่า 100 คน<br>
+        เนื้อหาอ้างอิงจากผลลัพธ์จริง ไม่ใช่ทฤษฎี
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================
+       🎁 BONUS SECTION
+  =================================================== -->
+  <section class="section" style="background:#0d0d0d;padding:52px 20px">
+    <div class="container">
+
+      <div style="text-align:center;margin-bottom:40px">
+        <div style="display:inline-block;background:linear-gradient(135deg,#0d5bc4,#4a9fff);color:#fff;font-size:13px;font-weight:800;padding:6px 20px;border-radius:999px;letter-spacing:2px;margin-bottom:16px">
+          🎁 BONUS พิเศษ — แถมฟรีทั้งหมด!
+        </div>
+        <h2 style="font-size:clamp(24px,4vw,38px);font-weight:900;margin-bottom:10px">
+          ซื้อ ebook กันแชทผี ได้รับ<br>
+          <span style="background:linear-gradient(135deg,#0d5bc4,#4a9fff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">โบนัสมูลค่า 1,580 บาท ฟรี!</span>
+        </h2>
+        <p style="color:#777;font-size:16px">ของแถมทุกอย่างนี้ไม่ได้ขายแยก — ได้เฉพาะคนที่ซื้อ E-book เท่านั้น</p>
+      </div>
+
+      <!-- Bonus Cards -->
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;margin-bottom:40px">
+
+        <!-- Bonus 1: 500 Hook -->
+        <div style="background:#141414;border:2px solid #1877F2;border-radius:16px;padding:28px 24px;position:relative;overflow:hidden;box-shadow:0 0 40px rgba(24,119,242,0.2)">
+          <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#0d5bc4,#4a9fff)"></div>
+          <div style="position:absolute;top:-1px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,#0d5bc4,#4a9fff);color:#fff;font-size:11px;font-weight:800;padding:4px 16px;border-radius:0 0 10px 10px;white-space:nowrap">🔥 โบนัสใหญ่!</div>
+          <div style="position:absolute;top:16px;right:16px;background:#020d1f;border:1px solid #1877F2;color:#4a9fff;font-size:11px;font-weight:800;padding:3px 10px;border-radius:999px">มูลค่า 590 บาท</div>
+          <div style="font-size:44px;margin-bottom:14px;margin-top:12px">📚</div>
+          <div style="font-size:11px;color:#4a9fff;font-weight:700;letter-spacing:2px;margin-bottom:8px">BONUS #1 — สุดคุ้ม!</div>
+          <div style="font-size:20px;font-weight:800;margin-bottom:10px;line-height:1.3">E-book 500 Hook<br><span style="color:#4a9fff">หยุดนิ้วลูกค้า</span></div>
+          <div style="font-size:14px;color:#777;line-height:1.7;margin-bottom:16px">
+            500 ประโยคเปิดคอนเทนต์ที่ทำให้คนหยุดสโครลและสนใจโฆษณาของคุณทันที ใช้ได้กับทุก Platform ทุกธุรกิจ
+          </div>
+          <div style="border-top:1px solid #2a2a2a;padding-top:12px">
+            <div style="font-size:13px;color:#888;margin-bottom:4px">✦ Hook 10 หมวดกว่า 500 ประโยค</div>
+            <div style="font-size:13px;color:#888;margin-bottom:4px">✦ ใช้ได้ Facebook, TikTok, LINE ทุก platform</div>
+            <div style="font-size:13px;color:#888">✦ Copy วางได้เลย ไม่ต้องคิดเอง</div>
+          </div>
+        </div>
+
+        <!-- Bonus 2: Template Ad Copy -->
+        <div style="background:#141414;border:1px solid #2a2a2a;border-radius:16px;padding:28px 24px;position:relative;overflow:hidden">
+          <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#22c55e,#16a34a)"></div>
+          <div style="position:absolute;top:16px;right:16px;background:#0a1a0a;border:1px solid #22c55e;color:#22c55e;font-size:11px;font-weight:800;padding:3px 10px;border-radius:999px">มูลค่า 590 บาท</div>
+          <div style="font-size:44px;margin-bottom:14px">✍️</div>
+          <div style="font-size:11px;color:#22c55e;font-weight:700;letter-spacing:2px;margin-bottom:8px">BONUS #2</div>
+          <div style="font-size:19px;font-weight:800;margin-bottom:10px;line-height:1.3">Template Ad Copy<br>กันแชทผี 20 แบบ</div>
+          <div style="font-size:14px;color:#777;line-height:1.7;margin-bottom:16px">
+            โฆษณาสำเร็จรูปที่ออกแบบมาเพื่อกรองคนไม่ซื้อออกในตัว Copy แล้วแก้ชื่อสินค้าใช้ได้เลย ทดสอบมาแล้วว่าลดแชทผีได้จริง
+          </div>
+          <div style="border-top:1px solid #2a2a2a;padding-top:12px">
+            <div style="font-size:13px;color:#888;margin-bottom:4px">✦ Template 20 แบบ ครอบคลุมทุกประเภทสินค้า</div>
+            <div style="font-size:13px;color:#888;margin-bottom:4px">✦ อธิบายเหตุผลว่าทำไมแต่ละแบบถึงกันแชทผีได้</div>
+            <div style="font-size:13px;color:#888">✦ มีสูตรเขียนเองได้ต่อจาก Template</div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Value Stack Summary -->
+      <div style="background:#0a0a0a;border:1px solid #2a2a2a;border-radius:16px;padding:28px;max-width:580px;margin:0 auto;text-align:center">
+        <div style="font-size:15px;color:#666;margin-bottom:16px">สรุปสิ่งที่คุณได้รับทั้งหมด</div>
+        <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:20px;text-align:left">
+          <div style="display:flex;justify-content:space-between;font-size:15px;padding:8px 0;border-bottom:1px solid #1a1a1a">
+            <span style="color:#ccc">📘 E-book ตั้งค่าแอด Facebook กันแชทผี</span><span style="color:#4a9fff">590 ฿</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:15px;padding:8px 0;border-bottom:1px solid #1a1a1a">
+            <span style="color:#ccc">📚 E-book 500 Hook หยุดนิ้วลูกค้า</span><span style="color:#22c55e">590 ฿</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:15px;padding:8px 0;border-bottom:1px solid #1a1a1a">
+            <span style="color:#ccc">✍️ Template Ad Copy กันแชทผี 20 แบบ</span><span style="color:#22c55e">590 ฿</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:17px;font-weight:800;padding:12px 0">
+            <span style="color:#f0f0f0">มูลค่ารวมทั้งหมด</span>
+            <span style="color:#777;text-decoration:line-through">1,770 ฿</span>
+          </div>
+        </div>
+        <div style="background:linear-gradient(135deg,rgba(13,91,196,.15),rgba(74,159,255,.15));border:1px solid rgba(24,119,242,.4);border-radius:12px;padding:16px;margin-bottom:20px">
+          <div style="font-size:14px;color:#aaa;margin-bottom:4px">คุณจ่ายเพียง</div>
+          <div style="font-size:48px;font-weight:900;background:linear-gradient(135deg,#0d5bc4,#4a9fff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1">299 บาท</div>
+          <div style="font-size:13px;color:#777;margin-top:4px">ประหยัดไปถึง 1,471 บาท (83%)</div>
+        </div>
+        <button class="btn-buy" style="margin:0 auto" onclick="goToOrder()">🛒 รับทุกอย่างนี้ — 299 บาท</button>
+      </div>
+
+    </div>
+  </section>
+  <!-- END BONUS SECTION -->
+
+  <!-- FAQ -->
+  <section class="section section-alt">
+    <div class="container">
+      <h2 class="section-title">คำถามที่พบบ่อย</h2>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">ซื้อแล้วได้รับ E-book ยังไง? <span class="faq-arrow">▼</span></div>
+        <div class="faq-a">หลังจ่ายเงินและอัปโหลดสลิปแล้ว ทีมงานจะส่ง E-book ให้ทาง LINE OA ทันที</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">ใช้กับธุรกิจอะไรได้บ้าง? <span class="faq-arrow">▼</span></div>
+        <div class="faq-a">ได้ทุกประเภทที่ยิงแอด Facebook — อาหารเสริม เครื่องสำอาง คอร์ส ร้านค้า บริการ ทุกธุรกิจ</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">ต้องมีประสบการณ์ยิงแอดมาก่อนไหม? <span class="faq-arrow">▼</span></div>
+        <div class="faq-a">ไม่จำเป็น เล่มนี้เขียนแบบ Step-by-step มีรูปประกอบ เหมาะกับทั้งมือใหม่และคนที่ยิงแอดมาแล้วแต่ยังเจอแชทผี</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">ชำระเงินวิธีไหน? <span class="faq-arrow">▼</span></div>
+        <div class="faq-a">รับผ่าน PromptPay สแกน QR Code เท่านั้น เพื่อความปลอดภัยและยืนยันได้รวดเร็ว</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">แชทผีจะหายไป 100% เลยไหม? <span class="faq-arrow">▼</span></div>
+        <div class="faq-a">ไม่มีระบบไหนกันได้ 100% แต่ลูกค้าที่ใช้วิธีในเล่มนี้รายงานว่าแชทผีลดลงมากกว่า 80% และคุณภาพแชทดีขึ้นอย่างชัดเจน</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA สุดท้าย -->
+  <section class="section" style="text-align:center">
+    <div class="container">
+      <div class="hero-badge">⏰ ราคาพิเศษ เฉพาะวันนี้</div>
+      <h2 class="section-title" style="margin-top:16px">พร้อมหยุดจ่ายเงินให้แชทผีแล้วหรือยัง?</h2>
+      <div class="price-box">
+        <div class="price-old">ราคาปกติ 590 บาท</div>
+        <div class="price-new grad-text">299 <span class="price-unit">บาท</span></div>
+      </div>
+      <button class="btn-buy" onclick="goToOrder()">🛒 สั่งซื้อตอนนี้ — 299 บาท</button>
+      <p class="btn-sub">🔒 PromptPay • ปลอดภัย • รับ E-book ภายใน 1 ชั่วโมง</p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <p><strong>ตั้งค่าแอด Facebook กันแชทผี</strong></p>
+      <p style="margin-top:10px;font-size:12px">© 2026 Hook Lab | ลิขสิทธิ์ถูกต้อง ห้ามคัดลอก</p>
+    </div>
+  </footer>
+
+</div><!-- END page-sales -->
+
+<!-- STICKY BUY BAR -->
+<div id="sticky-buy" class="sticky-buy">
+  <span class="sticky-cd" id="sticky-timer">⏰ --:--:--</span>
+  <span class="sticky-price">299 บาท</span>
+  <button class="sticky-btn" onclick="goToOrder()">🛒 ซื้อเลย</button>
+</div>
+
+
+<!-- =====================================================
+     PAGE 2: ORDER PAGE
+===================================================== -->
+<div id="page-order" class="page order-page hidden">
+  <script>if(typeof fbq!=='undefined'){fbq('track','InitiateCheckout');}</script>
+
+  <div class="container">
+    <div class="order-header">
+      <div class="hero-badge" style="margin-bottom:14px">🔒 หน้าสั่งซื้อ — ปลอดภัย</div>
+      <h2>ชำระเงิน</h2>
+      <p style="color:var(--muted);font-size:15px">ตั้งค่าแอด Facebook กันแชทผี — 299 บาท</p>
+    </div>
+
+    <div class="progress-bar">
+      <div class="progress-step active"><div class="step-dot active">1</div><div class="step-label">ชำระเงิน</div></div>
+      <div class="progress-step"><div class="step-dot">2</div><div class="step-label">รับ E-book</div></div>
+    </div>
+
+    <!-- แจ้งช่องทางรับ E-book -->
+    <div style="background:#020d1f;border:1px solid #1877F233;border-radius:var(--radius);padding:20px 24px;margin-bottom:20px;text-align:center">
+      <div style="font-size:28px;margin-bottom:8px">📲</div>
+      <div style="font-weight:700;font-size:17px;color:#4a9fff;margin-bottom:8px">รับ E-book ทาง LINE OA <strong>Hook Lab</strong></div>
+      <div style="color:var(--muted);font-size:15px;line-height:1.8">
+        เมื่อชำระเงินเรียบร้อยแล้ว<br>
+        เพิ่มเพื่อน LINE OA <strong style="color:var(--text)">Hook Lab</strong> แล้วทักแชทมาได้เลย<br>
+        ทีมงานจะส่ง E-book ทั้งหมดให้ทันที ✅
+      </div>
+    </div>
+
+    <div class="payment-card">
+      <div class="payment-title">💳 ชำระผ่าน PromptPay</div>
+      <div class="payment-amount">299 บาท</div>
+      <!-- 📌 วาง QR PromptPay: เปลี่ยน src="" -->
+      <div class="qr-box">
+        <img id="qr-image" src="data:image/jpeg;base64,/9j/4QGKRXhpZgAATU0AKgAAAAgABwESAAMAAAABAAEAAAEaAAUAAAABAAAAYgEbAAUAAAABAAAAagEoAAMAAAABAAIAAAEyAAIAAAAUAAAAcgITAAMAAAABAAEAAIdpAAQAAAABAAAAhgAAAAAAAABIAAAAAQAAAEgAAAABMjAyNjowNjowNCAxNTo1ODoxMQAAD5AAAAcAAAAEMDIyMZADAAIAAAAUAAABQJAEAAIAAAAUAAABVJAQAAIAAAAHAAABaJARAAIAAAAHAAABcJASAAIAAAAHAAABeJEBAAcAAAAEAQIDAJKQAAIAAAAEMTkwAJKRAAIAAAAEMTkwAJKSAAIAAAAEMTkwAKAAAAcAAAAEMDEwMKABAAMAAAABAAEAAKACAAQAAAABAAACTqADAAQAAAABAAADIKQGAAMAAAABAAAAAAAAAAAyMDI2OjA2OjA0IDE1OjU4OjExADIwMjY6MDY6MDQgMTU6NTg6MTEAKzA3OjAwAAArMDc6MDAAACswNzowMAAAAAD/4gIoSUNDX1BST0ZJTEUAAQEAAAIYYXBwbAQAAABtbnRyUkdCIFhZWiAH5gABAAEAAAAAAABhY3NwQVBQTAAAAABBUFBMAAAAAAAAAAAAAAAAAAAAAAAA9tYAAQAAAADTLWFwcGzs/aOOOIVHw220vU962hgvAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAApkZXNjAAAA/AAAADBjcHJ0AAABLAAAAFB3dHB0AAABfAAAABRyWFlaAAABkAAAABRnWFlaAAABpAAAABRiWFlaAAABuAAAABRyVFJDAAABzAAAACBjaGFkAAAB7AAAACxiVFJDAAABzAAAACBnVFJDAAABzAAAACBtbHVjAAAAAAAAAAEAAAAMZW5VUwAAABQAAAAcAEQAaQBzAHAAbABhAHkAIABQADNtbHVjAAAAAAAAAAEAAAAMZW5VUwAAADQAAAAcAEMAbwBwAHkAcgBpAGcAaAB0ACAAQQBwAHAAbABlACAASQBuAGMALgAsACAAMgAwADIAMlhZWiAAAAAAAAD21QABAAAAANMsWFlaIAAAAAAAAIPfAAA9v////7tYWVogAAAAAAAASr8AALE3AAAKuVhZWiAAAAAAAAAoOAAAEQsAAMi5cGFyYQAAAAAAAwAAAAJmZgAA8qcAAA1ZAAAT0AAACltzZjMyAAAAAAABDEIAAAXe///zJgAAB5MAAP2Q///7ov///aMAAAPcAADAbv/bAIQAAQEBAQEBAgEBAgMCAgIDBAMDAwMEBQQEBAQEBQYFBQUFBQUGBgYGBgYGBgcHBwcHBwgICAgICQkJCQkJCQkJCQEBAQECAgIEAgIECQYFBgkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJ/90ABAAT/8AAEQgBJQEsAwEiAAIRAQMRAf/EAaIAAAEFAQEBAQEBAAAAAAAAAAABAgMEBQYHCAkKCxAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6AQADAQEBAQEBAQEBAAAAAAAAAQIDBAUGBwgJCgsRAAIBAgQEAwQHBQQEAAECdwABAgMRBAUhMQYSQVEHYXETIjKBCBRCkaGxwQkjM1LwFWJy0QoWJDThJfEXGBkaJicoKSo1Njc4OTpDREVGR0hJSlNUVVZXWFlaY2RlZmdoaWpzdHV2d3h5eoKDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uLj5OXm5+jp6vLz9PX29/j5+v/aAAwDAQACEQMRAD8A/v4r5T/aM/bg/Y//AGQ9Q0rTf2oviV4e8Az66ksmnR63fxWbXSQFBK0SyMCwQugOOma+rK/zw/8Ag+H4+Kf7O4H/AECvEn/o+woA/r7H/Ba7/gkh3/aN+H//AIPLX/4uj/h9d/wSQ/6ON+H/AP4PLX/4uv8AFR2j72AP8571CygMQBxQB/taf8Prv+CSH/Rxvw//APB5a/8AxdH/AA+u/wCCSH/Rxvw//wDB5a//ABdf4pWPY0Y9jQB/ta/8Prv+CSH/AEcb8P8A/wAHlr/8XR/w+u/4JIf9HG/D/wD8Hlr/APF1/ilY9jRj2NAH+1r/AMPrv+CSH/Rxvw//APB5a/8AxdbfhX/gsH/wS28c+J9O8F+Dvj/4G1LVtYuobKxtLfWbZ5Z7mdxHFFGqvlmd2VVA7mv8TNFDHHTjnP8An/P1r6+/4J8sw/b7+COMj/i4Phnj/uK29AH+5mORnpS0U3I3YoA+L/2gf+CiP7DH7KfjmL4a/tJ/Frwv4G1+4tEv4tP1nUoLS4e1ld40mWORgxjZ4nUN3Kkdq8PH/Ba7/gkiBg/tG/D/AP8AB5af/F1/Bb/webEH/gq74XUZ/wCSa6R0/wCwpq31z1NfyPN8xJx1oA/2tP8Ah9d/wSQ/6ON+H/8A4PLX/wCLoT/gtP8A8El5ZBHF+0X4BJY4A/ty1ySegHz96/xUFUcdMHrnt/nFWtKBGqQKe0q8f8CFAH+/KM45paKh3Hk5OAfyx+XHegD49/aE/wCCgv7EX7JvjO1+Hv7TPxW8MeBNbvbNdRt7HW9Rhs55bR5HiWZUlYFozJFIoYcblK9QaT9nr/goR+w/+1n4wuvh7+zN8V/DHjrW7GzfUbix0XUYLu4jtI5I4mnaONiRGsksaFiMBnUdxX+e/wD8HqIX/h538PRj/mmGnZ57f21rPsfX8zSf8GVmF/4KcfEMA8/8Kv1EDPXI1rRu35f5zgA/0p/id8Ufh78FvAOp/FP4ua1Z+HPDeiwG41DUr+VYLa2iBCl5ZGO1FyRyT1r4BH/Ba3/gkiOD+0b4AyP+o5af/F155/wXzx/w5w/aEzx/xSs2e2f30XH6YFf4xxHJwKAP9rT/AIfXf8EkP+jjfh//AODy1/8Ai6P+H13/AASQ/wCjjfh//wCDy1/+Lr/FKx7Gp1VTjI+v8v8APvQB/uu/s6ftefsw/tc6PqPiH9l/x9onj6w0idbe+n0S8ivI7eWRd6JI0RYKxUZAOOK+kR0r+IL/AIMiOf2Wvjj/ANjXp3/pEa/t4LEZ3dj60ATVEflyScAdcnimMzjHzfXj/P8AOpFHOT15oA/OHxV/wWF/4JZ+BvFGpeCfGPx/8DaZq+j3U1jfWdzrNtHNb3Nu5jmhlRnBV43UqynkEEGsD/h9d/wSQ/6ON+H/AP4PLX/4uv8AII/4KFDH7ffxxH/VQPE3/p1ua+R0UEDjPpj1P4e340Af7V//AA+u/wCCSH/Rxvw//wDB5a//ABdH/D67/gkh/wBHG/D/AP8AB5a//F1/ilkc9KTHsaAP9rX/AIfXf8EkP+jjfh//AODy1/8Ai6P+H13/AASQ/wCjjfh//wCDy1/+Lr/FKx7GjHsaAP8Aa1/4fXf8EkP+jjfh/wD+Dy1/+Lo/4fXf8EkP+jjfh/8A+Dy1/wDi6/xSsexqZI8jOBj+v+efzoA/3Qf2cv24/wBj/wDa8vtV079l34l+HvHs2hpDLqEeiX8N61sk7MI2lERYqHKMFz6V9Xc1/njf8GO4B+Kn7RIPONK8Odf+u+oV/odUAf/Q/v4r/PD/AOD4j/kqn7O//YK8R/8Ao+wr/Q8r/PD/AOD4j/kqn7O//YK8R/8Ao+woA/O7/gz30HQ/EX/BWPUdP8Q2UF/bjwFrDiK4jWVNwu9PwdrgjIycGv8AUNHwm+FY4HhnSv8AwCg/+Ir/ADB/+DN7/lLdqX/Ygaz/AOlmn1/o6/8ABQf4pePPgf8AsE/HD40fC6+/svxN4Q8AeJdb0i98qKb7Nfafpdzc203lTrJDJ5csatskRkbGGUjIIB9B/wDCpvhX/wBCzpX/AIBQf/EUf8Km+Ff/AELOlf8AgFB/8RX+SQf+Do3/AILrA4PxzHH/AFLPhn/5U0n/ABFG/wDBdb/ouY/8Jnwx/wDKmgD/AFuP+FTfCv8A6FnSv/AKD/4ij/hU3wr/AOhZ0r/wCg/+Ir/JH/4ijf8Agut/0XMf+Ez4Y/8AlTX9fX/Bqh/wVF/bs/4KSr8eW/bV8c/8Jp/whn/CL/2N/wAS3TNO+zf2j/a/2r/kG2lr5nmfZof9Zv27PlxlsgH1j/wdH/D7wFoP/BEj4t6noeh6fZXMd14c2SwW0Ubru17T1OGVQRkEg89OK/zFf+Ce/wDyfz8EP+ygeGf/AE621f6jP/B1J/yg5+L3/X14b/8AT/p9f5c3/BPf/k/r4If9lA8M/wDp1tqAP9zev8U7/grN8TPiRp//AAVJ/aP0+w8QalBBB8TfFiRxx3cyoirq90AqqHAAHYDiv9rGvxD+Ln/BuV/wRn+O/wAVfEvxs+Kvwc/tXxP4v1S81nV7z/hIfEUH2i+vpnuLmbyoNTjij3yuzbI0VFzhVAAFAH5lf8GfOi6P8SP+CW/iXXfiJaQ69ex/EbVoVuNRjW6lWNdN0pggeYMwUFiQucZJ9a/qxPwn+Fh5PhrSv/AKD/4ivAf2Mv2F/wBln/gnt8KLr4Hfsf8AhX/hEfC17qc2rzWX26+v917cRxQyy+bqFxczDMcEY2Bwo25ABJz+Dv8AwdK/8FHv2zv+CcnwE+FvjT9jPxkfB2p+I/EF7ZahN/Z2nah50EVoJUTbqNtcqu1jnciqT0JoA9//AODmj4eeAND/AOCIXxw1XRdD0+zuoYvD5jmgtoo5ELeItMU7WVQRkHBwenFf5HWk/wDIVt/+uqf+hCv14/ad/wCC9P8AwVj/AGy/gdrv7NX7SXxW/wCEl8F+JVt11LTv7D0Kz84WlzFeQ/v7PToJ02zwxvlJFzjBypIP5DaV/wAhW3x/z1X/ANCFAH+/PX+N5/wXm+I3xC0n/gsN8f7DSte1G2gh8VTLHHFdTIiKIYuFVWAA5PA9TX+yHX4ufH7/AIN8f+CQf7T/AMZPEPx/+Ofwi/tzxd4qu2vtUvv7f1+2+0TsAC/k22pQwoSFxtjRQMdKAPyF/wCDNzSNK+JX/BNvx/rXxGtYvEF7D8S7+COfUkW7lSIaNpDBFeYMwUMzMFBxkk9SaX/g8k0rTPht/wAE2vAGt/Dq2i0C9m+JVhBJcaai2srRHR9XYxs8IVihZVbaTjIB6iv6Uv2Kf2Cf2S/+Cdvww1H4N/sc+FP+EP8ADeq6pJrN1afb77UPMvpYIbZ5vN1G5uZVzFbxJsVwg25C5LE/zef8HrH/ACjG+Hn/AGVDT/8A0y6xQB/F1/wQo8b+NPFf/BXj4B+HfFOr3upafd+KYUntbq4kmhlXypDteN2KsOBwQRxX+wl/wqb4V/8AQs6V/wCAUH/xFf4VnwB+PPxY/Zf+MXh74/fAvVRofi7wrdLfaXf+RBc/Z51BUP5NzHLC/DEYkjZfbNfs43/B0b/wXWDEf8LyA/7lnwz/APKmgD/W3/4VN8K/+hZ0r/wCg/8AiK/yJ/8Ag5l0rTNC/wCC4Hxy0vRLaKztoZfD+yGBFjjXd4d0wnaqgAZJJOB1NdB/xFG/8F1v+i5j/wAJnwx/8qa/r+/4Jif8Esv2Df8Agst+wz4G/wCCk/8AwUk8Cf8ACx/jV8S01F/EniL+09T0c3raVqN1pNmfsOj3llYQ+VZWVvF+5t49+wO+6RncgHz1/wAGQ/8Aya18cf8AsatO/wDSI19cf8Hkev694a/4JW+GNQ8OXtxp87fEjSUMltI0TlTpmqkqWQg4JA46cCvyM/4LbfFDx1/wbkfFPwR8Fv8AgjPen4OeGPiRpdxrXiOyEUfiE3l/aT/ZoZvN8RJqcsO2I7QkLxocZKsea8v/AOCM/wC1x+0D/wAHB37Vup/sQf8ABX7xCPi98LtF8N3ni+z0X7LaaB5etWFza2dvdfatAh027bZBfXKCJp2ibfuaMsqMoB/Ox/wSY+JnxI1D/gqV+zjp9/4g1Ke3n+J3hOOSKS7mZHRtXtgVZS5BBHBB4r/auXr+dfiD8JP+Dcz/AII0/Ab4p+G/jd8K/g3/AGV4n8H6paa1pN9/wkPiKb7PfWEy3FvN5VxqckT+XKitskRkbGGBGQf2+XrzQB/hlf8ABQr/AJP7+OP/AGUDxN/6dbmv9Or/AINb/h94B17/AIIk/CTVNc0PT726kuvEe+ae2ikkbbr1+BlmUk4AAHPAA9K/zFf+ChX/ACf38cf+ygeJv/Trc1/qM/8ABq1/yg6+EP8A19eJP/T/AKhQB+74+E3wrHA8M6V/4BQf/EUf8Km+Ff8A0LOlf+AUH/xFfyg/8HWH/BUb9ur/AIJtP8B1/Yq8dHwX/wAJn/wlH9s/8SzTNR+0/wBnf2R9l/5CVpdeX5f2mb/V7N2/5t2Fx/IMf+Do3/gusDj/AIXn/wCWz4Z/+VNAH+tv/wAKm+Ff/Qs6V/4BQf8AxFH/AAqb4V/9CzpX/gFB/wDEV/kj/wDEUb/wXW/6LmP/AAmfDH/ypo/4ijf+C63/AEXMf+Ez4Y/+VNAH+tx/wqb4V/8AQs6V/wCAUH/xFf5d3/B4ToGheHP+Csen6f4esoLCA+AdHfy7eNYk3G7vwTtQAZIA5r/SS/4J7fFHx38cf2Bfgf8AGv4pX39qeJvGHw/8M63q955UUH2i/wBQ0q2ubmbyoEjij8yWRm2RoqLnCqAAK/zg/wDg8i/5S36d/wBk/wBG/wDSvUKAP0B/4Mdv+Sp/tE/9grw5/wCj9Qr/AEOq/wA8X/gx2/5Kp+0T/wBgrw5/6P1Cv9DqgD//0f7+K/zw/wDg+I/5Kp+zv/2CvEf/AKPsK/0PK/zw/wDg+I/5Kp+zv/2CvEf/AKPsKAPgP/gze/5S3al/2IGs/wDpZp9f6HH/AAVg4/4JZftKkdR8K/GRH1GiXmK/zx/+DN7/AJS3al/2IGs/+lmn1/ocf8FYP+UWP7S3/ZKvGX/pkvKAP8Qg9aSlPU0lABX9/v8AwYyDK/tRA/8AUk/+56v4Aq/v9/4MY+n7UX/ck/8AueoA/d3/AIOpP+UHXxe/6+vDf/p/0+v8ub/gnv8A8n9fBD/soHhn/wBOttX+oz/wdSf8oOvi9/19eG//AE/6fX+XN/wT3/5P6+CH/ZQPDP8A6dbagD/c3oxRX8z3x/8A+Drj/gmD+zb8dvGX7PPxDsPG7694F1zUPD+otaaTbSW5u9NuJLWcxO16haPzI22MVUlcEgdKAP6YNq4244r+IP8A4Pdx/wAYs/A//satR/8ASEV9f/8AEZF/wSS/6BvxA/8ABNaf/J9fzb/8HIf/AAXA/Yz/AOCrvwU+G3w+/ZhtfElvf+E9cvNRvTrljDaRmGa2EKiNormcs24cggADvQB/IezMWOT3q/pP/IUt/wDron/oQrPPBNaOnusN3DM/3Y2ViQOwIz6E4Hp/9egD/fmr+Kr/AIKA/wDB2/4h/Yh/bO+In7Jlr8BrfxKngXVpNMXU38SPaNdhEVvM+zjTJtmScYEj4r6XH/B5F/wSTx/yDfiB/wCCa0/+T6/n7/ad/wCCB37cP/BYv4+eKf8Agp1+yZeeGLb4cfGi9fxF4fi1/UJrPU1tJFEQF1bxWtxHHIGjOVWVxjHNAH9lX/BEv/gq7f8A/BXz9l7xH+0dqHgeP4fvoPim58OfYI9ROprKLeysrvzzM1valS32vZs2HGzO45wPyJ/4PVzn/gmN8PD/ANVP0/8A9MusV+hX/Bul/wAEzf2jf+CV37GXi34A/tLz6Nc67rPjS71+BtEupLuAWk+nafaoGeWGEiQSWshI2EbSDkngfnr/AMHrBB/4JjfDwj/op+n/APpl1igD/Pg/4J+fspw/twftmfDv9ku61xvDUfjvVk01tTS3F2bVXRnMggMkIf7uMeYv1Nf2m/8AEDl4XBH/ABkrdc5yT4STr9P7Y9O34/X+Ob/glv8AtK/Dn9jv/goJ8Kf2nPiyl5L4b8F63HqN+unxLNdGFY3UiKN3RWbLDguvFf6HP/EY7/wSTIJ/s3x/j1/sa068n/n/AO3H580Af5aF5B9mu5bYnPluy5+hxX+v9/wbCgH/AIIYfAnP/PLxD/6keqV/F3N/wZ0/8FaNQme/t9Q8AeXOTIudZuwcNyOPsHoa/vp/4Iw/sf8AxZ/YE/4JpfDP9kf45zafL4p8Ipqq3zaXM9xa5vtYvL2Ly5HjiZv3VwgbKDDZHI5oA/jQ/wCD3YY/an+CAHH/ABSeof8ApcK+Yf8AgzCJ/wCHr3innr8NNX/9Omk1/RN/wch/8EPv2z/+Crnxt+G3xE/ZhuvDcFh4U0S6069XXL6W0cyzXImXyxFbThl29SSOa8Z/4N4v+CAH7dH/AAS5/bk1v9or9pO68Lz6BqHg+/0KJdF1Ce6uPtNze2NwhZJLWEBNls+SHJzjsTQB/avtXGMD/wDVSL1/On0xep/GgD/DK/4KFf8AJ/fxx/7KB4m/9OtzX+oz/wAGrX/KDr4Q/wDX14k/9P8AqFf5c3/BQr/k/v44/wDZQPE3/p1ua/1Gf+DVr/lB18If+vrxJ/6f9QoA/CL/AIPmuG/ZeI4/5Hb/ANwFfwB1/f5/wfN9f2Xvp42/9wFfwB0AFFFFAH+3z/wSd/5RZfs0/wDZKvBv/pjs6/zw/wDg8i/5S36d/wBk/wBG/wDSvUK/0PP+CTv/ACiy/Zp/7JV4N/8ATHZ1/nh/8HkX/KW/Tv8Asn+jf+leoUAfoD/wY7f8lU/aJ/7BXhz/ANH6hX+h1X+eL/wY7f8AJVP2if8AsFeHP/R+oV/odUAf/9L+/iv88P8A4PiP+Sqfs7/9grxH/wCj7Cv9Dyv88P8A4PiP+Sqfs7/9grxH/wCj7CgD4D/4M3v+Ut2pf9iBrP8A6WafX+ip/wAFNPCninx7/wAE3/2g/AngbTbvWda1r4beK7DT9PsYZLi6u7q50e6iht7eGMNJLLLIypHGilmZgFBJAr/Oq/4M3wf+Ht+pY5/4oDWf/Suwr/U4HTmgD/EKP/BKD/gqYTn/AIZp+Kn/AIRut/8AyJSf8On/APgqZ/0bT8VP/CN1v/5Er/b3ooA/xCP+HT//AAVM/wCjafip/wCEbrf/AMiV/b1/wZt/softS/svj9owftK/DTxV8O/7b/4RD+zv+El0a+0j7Ybb+2/P+z/bIovO8oSx+Zszs3ruxuGf7faTauc45oA/nh/4OpM/8OOfi9n/AJ+vDf8A6f8AT6/y5/8Agnv/AMn9fBD/ALKB4Z/9OttX+ov/AMHUmf8Ahx78XFx/y9+G/wAR/b1h0r/Lo/4J7/8AJ/XwQ7/8XA8M/wDp1t6AP9zev8fT/gqJ/wAEz/8AgpB4+/4KU/tA+OvAX7P3xJ1vQ9a+I3ii+0/UbDwprFza3drPqtzJDPBPFatHLFIjB43RirKQQSDmv9gujFAH+DX8Z/2f/jt+zf4ri8BftD+Ctf8AAWuTWqXsWneItNutLu3tpHeNJlgu44pGiZ43UOF2lkYDJUivHW+8a/rf/wCDzjB/4Ku+F8DkfDXSenr/AGpq317V/JGRyRxzQB3/AMLvhT8T/jb45sPhl8GfDeqeL/E2qeb9j0jRbOfUL658mN5pfKtrdHlfZFG8jbFO1FZjgAkfX/8Aw6h/4KmjIX9mn4qAf9ibrf8A8h193f8ABsP/AMpz/gV/128Q/wDqOanX+wGc5xQB/iG/8Oof+Cp3/RtPxU/8I3W//kSv9NX/AIJEfttfsZ/spf8ABNP4N/s7ftSfF3wX8NfiD4S0COw13wx4p1/TtG1nTLtZJHa3vrC9nhubaUKwJjljVgCDjkGv6IFOQDX+MV/wX2Of+CyP7QjdceKpu+ekUQ60Af6uv/D17/gliOD+0p8K+PXxjog/9u6/lX/4O6/22f2Mv2lP+Cd3gXwT+zn8XPBfj/WbT4jWN9cWHhzX9O1W6itU0jVYmneG0nldYlkkjQuRtDOozlgD/nakY4GCAc0AHPtjr7dKAO08AfDzx98VfGVh8OfhboWoeJfEOrSi3sdL0u1lvLy6lI3COC2gV5ZGIU/Kqk45r7NH/BKL/gqVjb/wzV8VMHr/AMUdrnX1/wCPP+le+/8ABAkE/wDBY/8AZ8GM48VRZ+ghl61/s3EkZLHj1Hb8+KAPz7sP+Crf/BLe3sYIJ/2k/hYjpGqsreMdFBBAAIIN5kEelWj/AMFX/wDgliev7Svwr/8ACy0T/wCTK/xGtWRv7VueMfvX/wDQjVLZgc0Af7eX/D1//gljnP8Aw0r8K/8AwstE/wDkyl/4ev8A/BLHr/w0r8K//Cy0T/5Mr/EMxg5I4HqKCvHH0/zxQB/uI+Ev+CmP/BOHx/4r0zwJ4C/aB+G2t61rN1FY6fp+n+K9Iubq7urh1jhgghiumeWWR2VI40BZmIABJr7eTPev8Rv/AIJGcf8ABVb9mzH/AEVDwl/6eLav9uVep/GgD/DK/wCChX/J/fxx/wCygeJv/Trc1/qM/wDBq1/yg6+EP/X14k/9P+oV/lzf8FCv+T+/jj/2UDxN/wCnW5r/AFGP+DVwEf8ABDv4RLn/AJevEnQdP+J/fnnNAH5Rf8Hkn7J/7Uv7UD/s5j9mr4a+KviJ/Yh8X/2j/wAIzo19q32MXX9ieR9o+xwy+T5xhl8vfjfsbaTtOP4hj/wSf/4Klg4H7NPxUI/7E3W//kSv9vXauc45paAP8Qj/AIdP/wDBUz/o2n4qf+Ebrf8A8iUf8On/APgqZ/0bT8VP/CN1v/5Er/b3ooA+IP8AgmV4T8VeAv8Agm5+z54F8daZdaLrei/DXwnYahp9/C9tdWl1baPaxT288EoWSKWKRWSSN1DKwKkAgiv86P8A4PIv+Ut+nf8AZP8ARv8A0r1Cv9Tuv8sX/g8g4/4K36cf+pA0b/0r1CgD9AP+DHb/AJKp+0T/ANgrw5/6P1Cv9Dqv88X/AIMd/wDkqn7RX/YK8Of+j9Qr/Q6oA//T/v4r/PD/AOD4j/kqn7O//YK8R/8Ao+wr/Q8r8yP2/wD/AIJGfsM/8FNtZ8M67+2F4au9fufCEN3b6W1rqV5YeUl40bzArayRh8mJCC2SMe9AH+Mb8KfjX8ZfgL4pbxv8DPF2teC9aeB7Vr/Qr+4066MEhVniM1tJHJ5bFVLLuwSoJHAr6R/4eb/8FJf+jhPiX/4Vmsf/ACVX+m3/AMQoH/BEr/onGq/+FFq//wAk0f8AEKB/wRK/6Jxqv/hRav8A/JNAH+ZJ/wAPN/8AgpL/ANHCfEv/AMKzWP8A5Ko/4eb/APBSX/o4T4l/+FZrH/yVX+m3/wAQoH/BEr/onGq/+FFq/wD8k0f8QoH/AARK/wCicar/AOFFq/8A8k0Af5kn/Dzf/gpL/wBHCfEv/wAKzWP/AJKo/wCHm/8AwUl/6OE+Jf8A4Vmsf/JVf6bf/EKB/wAESv8AonGq/wDhRav/APJNH/EKB/wRK/6Jxqv/AIUWr/8AyTQB/l0fEn9uT9tf4y+Drr4d/GD4weN/Ffh++MbXOmax4g1K+s5jFIssZkt7i4eNykiq67lO1lDDkA1uf8E9v+T+Pgf/ANlA8M/+nW2r/T7/AOIUD/giV/0TjVf/AAotX/8Akmux+G3/AAbCf8EdvhH8SNA+Kvgb4f6na614Z1K01bT5n1/VJFjurKZZ4XKPcMrBZEUlWBB5BFAH9Blf47P/AAVJ/wCChv7fvgb/AIKX/tCeC/BXxy+IOj6NpHxH8UWdjYWPibVbe2tbaDVblIoYYY7lUjjjRQqIgCqoAAAFf7Eo6V+B3xp/4Nnv+CQvx/8AjB4p+OnxP8A6leeJfGerXut6rcR69qkKS3t/O9xcSLHHcKiBpJGIVQFUHAAAFAH5qf8ABr38J/hZ+37/AME8Nf8AjX+3d4a0r41+MrPx1qWkW+vePbODxJqcWnwWOnTQ2aXmqJcTrbxyzzSJCHCK8sjBQXYn4i/4PFf2Uf2W/wBnj9mv4N6z8APhr4V8DXmpeJb+C7n8P6NY6ZLPElmGVJXtIY2dVbkKxIB561/ZR+wv+wH+zH/wTh+D158B/wBk7Rp9C8M32qza1Lb3N5cXzteXEMMEj+bcvI4UpbxjaDgYJAyTX8qf/B7rz+yv8Dj/ANTVqPX/AK8RQB/Lt/wbD/8AKc/4Ff8AXbxD/wCo5qdf6/Opkrptwy8ERPgj6Gv8gb/g2H/5Tn/Ar/rt4h/9RzU6/wBf2eNbiN7aQEq4KsBwcEc/p6c/jQB/h4/8PN/+Ckv/AEcJ8S//AArNY/8Akqv9Qv8A4I6/sffsk/tNf8Exvgv8e/2kfhb4R+IPjrxR4ejvdZ8R+JdEsNW1bUblpJFM95fXkMtxcSlVUF5HZsADOBXHj/g1A/4Il45+HGqk/wDYxat/8k1/JX+21/wW0/4KH/8ABKT9q/xz/wAE7P2KfFll4c+FPwj1KTQvDOmXelWOozW1lGokWN7u7hkuJiGdjvkdj2JIoA5H/g77+BPwQ/Z8/wCCivgPwf8AATwbofgjSbv4cWN7PZaBp1tpttLcvq+qxNM8VrHGjSmONELkFiqKM4UAN/4NBPgR8D/2g/8Agor498IfHvwbofjfSbT4cX95BZa/p1tqdtFcrq+kxrMkV1HIiyBJHQOAGCuwzhjn8Kf28f8AgoV+1L/wUm+K2mfGz9rfXLfX/EOj6RHoltPbWVvYItlDPPcIhjtY40J824lO4jJyB0Ar+iz/AIMpxj/gpx8RR6fC/UP/AE9aNQB/W7/wWK/Y9/ZJ/Zn/AOCYvxn+Pf7OHwt8IfD7x14X8PSXujeI/DWiWGk6tp1yssaiezvrOGK4t5QrEB4nVsEjPNf5ep/4Kaf8FIxnH7QfxK6j/mbNY7f9vVf7U/7R37Pvwu/as+CHib9nX422T6j4T8W2bWGp20U0ls8kDEEqJYmWRDuAIKkV+F3/ABCi/wDBE3JJ+HGq/wDhQ6tx/wCTP86AP1W0/wD4Jm/8E35rCCab9n34au7xqWY+FNHJJIGST9l61/lWf8HGnw0+HPwe/wCCzXxo+G/wk8P6b4W8O6bJoQtNL0i0hsbK3Eug6dNJ5VvbqkSb5Xd22qMuzMeSTX+x1BEkEKQRjaqKFA64AGBX4nftZ/8ABvf/AMEtv22v2gvEP7T37Q/gjUNW8ZeJ2tm1C7g1nULVJDZ2sNnDiGCdYlxDDGvCjJBJ5NAH83H/AAZ0fso/st/tD/s2/GTWv2gPhr4V8c3mm+JbCC0n8Q6NY6nLBE9mWaOJ7uGRkRm5KqQCeTzX0f8A8Hcf7HH7IfwA/wCCZHhvxt8CPhX4P8E6zN8QtLs5L/QdD0/TbpreTTtTd4WmtYI5DGzxozIW2kqpIyBj+m39gb/gmd+yD/wTO8H6/wCBf2P9AuNB07xNeR3+oR3N/dX5eeKPyo2DXUsjIAv8K+tfhF/wee8/8EofCx/6qXpH/pr1agD/AD9f+CRv/KVX9mz/ALKj4S/9PFtX+3KvU/jX+I1/wSN/5Sq/s2f9lR8Jf+ni2r/biPfnp+VAH+Gb/wAFCv8Ak/v44/8AZQPE3/p1uaw/hr+3H+2t8GPB1r8O/g98YPG/hPw/YmQ22maN4g1Kws4TLI0shjt7e4SNN8jM7bVGWYseSTX+qZ8Sv+DYL/gjn8W/iLr/AMVvHPw/1O61vxPqV1q2oTJr+qRrJdXszTzuES4CqGkdiFUADoABXFf8QoH/AARK/wCicar/AOFFq/8A8k0Af5kn/Dzf/gpL/wBHCfEv/wAKzWP/AJKo/wCHm/8AwUl/6OE+Jf8A4Vmsf/JVf6bf/EKB/wAESv8AonGq/wDhRav/APJNH/EKB/wRK/6Jxqv/AIUWr/8AyTQB/mSf8PN/+Ckv/RwnxL/8KzWP/kqj/h5v/wAFJf8Ao4T4l/8AhWax/wDJVf6bf/EKB/wRK/6Jxqv/AIUWr/8AyTR/xCgf8ESv+icar/4UWr//ACTQB/mSf8PN/wDgpL/0cJ8S/wDwrNY/+Sq+bfix8bPjN8evE6+N/jn4u1rxprSwJarf67f3Go3QgjLMkQmuZJJPLVmYqu7ALEgcmv8AVt/4hQP+CJX/AETjVf8AwotX/wDkmj/iFA/4Ilf9E41X/wAKLV//AJJoA/AH/gx1/wCSp/tE5/6BXhz/ANH6hX+h3X5k/sA/8EjP2GP+CZGteJ9a/Y88NXegXPi+G1t9Ta51K8vxKlk0jwgC6lk2bTM2SuM5GelfptQB/9T+/iv56P8Agt1/wXltv+CNXiz4eeGZ/ha/xG/4T611K6DprQ0r7INPeBCuDY3nmb/Pz1Tbt75r+hev44/+Dpb/AIJO/t4f8FKvH3wb1n9jfwdF4ptfCdhrUGqPJqWn6f5Ml5LZvCAL65gMm4QuTsDY284zQB9Cf8Edf+Dlm1/4Kz/tY3P7LcPwafwC1voF5rn9pnxCNTBFnLbxeT5H9mWn3/Pzv8zjbjac5H9Cn7VvxxP7MH7LXxJ/aSbTTrf/AArzwrrPiY6cs32c3Y0mxmvPs4mKS+UZfJ2b/LfZndtbGD/n4/8ABIj9i79o7/g3v/aruP28P+CsehL8N/hffaFeeFYdWt7u11x21XUZbee2g+y6NLeXIDx2kp8zytilQCwLDP7b/wDBQL/g5M/4I7fHT9g742/BD4ZfFG51HxJ4y8A+JdD0m2bQNahE99qGl3FtbRmWWxSOPfLIil3ZUXqzADNAH52/8RyemdB+zJLx/wBTkPfn/kCV/b9+zL8ZB+0X+zd8Pv2g107+yB478NaT4hFh532j7L/alnFd+R52yLzPL83Zv8tN2M7Vzgf4PZHJyeM4/Ov9TL9hz/g5c/4I2/Bn9in4P/B/4kfFO5sfEXhTwR4f0bVLYeH9bmEN7Yabb29xGJIrF432Soy7kZlbGVJBBoAzP+CrH/B0jaf8ExP21fEn7Hk3wQk8bN4etdOujqy+Ixpwl+32sd0F+znS7nZ5fmbM+a27GeOlfbf/AAQ6/wCC5UH/AAWdk+KIg+GT/DkfDc6J97WP7W+2f2x9v9LGz8ryvsPP392/+Hb838ln/BUb/gm3+2H/AMF0f2zfEf8AwUg/4JkeF4/iB8H/ABba2FlpWtTahY6PJNPpNpHYXafY9VntLuPy7mB0zJCoYDchZTmv3d/4NW/+CWH7cH/BM8/HdP2y/CMXhX/hNf8AhFzo/k6lYah5/wDZp1f7Tn7DcT+Xs+0w437d27jO1sAH7vf8FTP28l/4JofsPeLv2zJfC7eMx4Vl02L+yPtn9nmf+0NQt7HP2jyLjZ5fn78eU27btyudw/mC/Z9/4POtP+PHx88EfBEfs5vpX/CZa/pmh/bD4tWf7N/aF3Hbed5Q0ZPM8vfvK703YxkZzX79f8F7f2Tvjn+27/wSz+In7NP7Nejpr3jHXp9FksbJ7m3s1dbTVrO5m/fXMkUK7YYnYBpATjAySAf4FfgH/wAG8P8AwVu/ZQ+O/gv9qf45fDS30bwT8Mte03xV4hv013Rrp7TS9Huor69nW3t72SeVooIXcRxI8j4CorEgEA/1fR05pa/niH/B1L/wQ5Ax/wALduv/AAm9f/8AlfR/xFS/8EOf+ivXX/hN6/8A/K+gDxf/AILK/wDByLa/8Ej/ANq3S/2YZvg0/wAQG1Hw5Z+IRqK6+NLEYurq6tvI8j+zbzcVNtu3+YM7sbRjLfkRefHMf8HjaL+zVp+mf8M8N8GyfEx1GaYeKxqIv/8AQhbiFY9H8gpjfv3ybvu7R96vwj/4OXP28P2Xf+Cif/BQHQfjn+yN4hk8TeGLPwTp2jTXUtleWBW9gv8AUJ5IxFeQwykCO4jO4LtOSAcg17p/wa8f8FJ/2PP+CbPx6+KPjf8AbE8Uy+GNM8SaBZ2Onyxafe6gZZ4royupWygnZMLzucAHoCaAP6Uv+CYH/BqTqH/BOP8Abp8C/tny/HaPxgvgt9Rb+yF8NHT2uft+m3Wn4+0nVLkR7Dc+Z/qm3BduVyGH9gN3O1rby3J5EaF9uOTt5/z/AJz+OH7LP/Bf3/glT+2j8edA/Zo/Zy+I1xrnjLxO1yum2MmiavaLMbS1lu5gZrmzjhTbBDI3zOMkBRkkA/sfqgH9lXGR/wAsn/8AQTQB/BL/AMRyumr8p/ZjlyP+pxH/AMo6xpv+Dce9/wCC4M7f8FabX4wp8NI/jsT4mXws+gnWDpfnfuvs/wBvGo2IuSPLyX+zRZzjbxmv4C6/0wP+CR3/AAcQ/wDBJL9ln/gmv8Hf2fPjf8S7nSPFfhTQY7DVLNdC1m5WGdJHZlE0FlJE4AcHKOwoA+Lz/wAGNWrZOP2nYuf+pNb/AOXdfsN/wRP/AODcm9/4I/ftPeI/2jrj4wp8Qhr3he58N/2cugHSjF9ovbK78/z/AO0bzdt+yFPL8sZL53jGG9l/4ipf+CHX/RXbr/wm9f8A/lfX2X+w7/wWi/4Jz/8ABRv4p6l8F/2QvHU3ifxHpOlSa1c20uk6nYBLKGaG3eQSXtrBGSJLiJdgbeQSQCAxAB9Ift7/ALVa/sQfse/EH9rOTQz4lXwJpT6mdLW5+xm62uq+X9o8mfy87s58p/p3r+NQf8Hyeljk/swyA9T/AMViOvT/AKAdf1m/8FcfgH8VP2pv+CbPxh/Z5+CGnLq3ivxXoEljplo08NsJZ2ljYI01w8cSDC9XcD3r/NG/4hWv+C4p5Pwhtf8AwpNA/wDlhQB+9n/EctpQ4/4Zjl/8LIf/ACkoP/B8npLDB/ZikPb/AJHEd/8AuB1+Cf8AxCtf8Fxf+iQ2v/hSaB/8sKP+IVr/AILi/wDRIbX/AMKTQP8A5YUAfvd/xHK6Z/0bFL/4WI/+UlUL3/goAP8Ag7piH/BMjTvCZ+AUnhtv+Fh/8JHJff8ACUCYaUDp32E2It9J2eb/AGp5nn+e23ytnltv3L/Hl+3T/wAE1/2xP+CbPizQ/BH7YvhaLwvqfiSzlvtPhj1Cx1DzYIpBE7lrGedUIY4w5Untmv0u/wCDaH9u/wDZd/4J3f8ABQHXvjn+1x4ifw14YvfBGo6NDdR2V3fFry4vtPmjj8qzimlAMcEh3FQo2gE5IBAP6Vv2Rf8Agzl1D9lr9qr4a/tMt+0NHrY+H3ijSPEh05fCjWxuhpd5Fd+R5x1eXyjJ5ewOY32k5KtjB/uCA9etfhN8Hv8Ag5H/AOCPHx6+LXhj4IfC34oXOpeJfGGq2ei6VbNoGtwCa9vp1t7eMyTWSRxh5JFUu7Kq9WIHNfupu7AZx7/n+VAE1Ffgp8Rf+Dmb/gjJ8J/iDrvws8efFW5s9c8NajdaVqNuPD+uSiK7spWgnQSRWLRvtkRhuRmU4ypIwa43/iKl/wCCHP8A0V66/wDCb1//AOV9AHRf8Fxv+C5MP/BGD/hWJn+GT/Ef/hZP9t426yNI+xf2N9g9bG983zvt3+xs2Hltw2/E/wDwSo/4OkrL/gp1+2t4c/Y8h+CL+Cj4gtdRuf7XPiQaj5X2C0kutv2b+y7Yt5nl7M+auM5wcYr+cn/g6j/4Kn/sPf8ABTIfAlv2MvF0vir/AIQo+KBrHm6bqGn+R/aQ0j7Nt+3W8Hmb/ss2dm7bt5xuXP5ef8G//wC178A/2GP+Cn/gz9pD9prW30DwfpFjrEF3ex2tzesj3enz28I8m1ilmbdI4UkIcZycYoA/2S1IIBHSlr+eL/iKl/4IdDg/F26/8JvX/wCmn0f8RUv/AAQ5/wCivXX/AITev/8AyvoA/K79q7/g8j0/9mD9qT4lfs0v+ztJrbfDvxVrPhk6iPFYthdnSL6az+0eT/Y8vleb5W/y/MfbnG5sZP8AQb/wR4/4KfRf8FZ/2TLr9qW38FN4BW31+80L+zG1EaoT9kigl8/zxbWmN/n7dnlHG3qc4r/Ij/4KCfFTwN8df29fjd8bvhheHUPDXjLx94l1zSbpopITPY6jqlzc20pilVJIy8UitsdVZc4YAgiv9H//AIM2wP8Ah0hqf/ZQNZ/9JNPoA/q9wOhpaKKAP//V/v4pMClooA/lA/4PIRj/AIJJadjv4/0b/wBJNQr/AC3tH0rVde1e20TQbWW8vryVILa3t0aSWWaRtqJGigszsxAVQMk8Cv8AUh/4PIv+USWnf9lA0b/0k1Cv88f/AIJP/wDKU39mn/sq3g3/ANPlnQB4AP2UP2qFOR8NfFQx/wBQa9/+M0f8MoftUf8ARNfFX/gmvf8A4zX+7tRQB/ML/wAGzfxP+GvwF/4JBeAvhl8cvEWmeDfElnqWvSXGk67dw6bewrNqlxJGZLe6aOVQ6MrqSuGUgjrX78L+1h+yuBx8TPCv/g5sf/j1f5Y//B18T/w+z+I3PTS/D3/pptq/nCyfWgD/AHdv+GsP2WP+imeFf/BzY/8Ax6vlL9un9o79nrxf+xL8YfCXhHx74d1TVNT8EeIbSzs7TVLSe4uJ59NuI44oYo5GaSR3ZVRFUlicDOa/xNsn1r7A/wCCe5J/b4+B4P8A0UDwz/6dLagDgT+yh+1QDgfDXxV/4Jr7/wCM14hq+kax4f1W60LXraaxvrKV4Li3uEaOWKWNiro6MAysrAhlIBBGDX+/JX+Iv/wVy/5SqftKD/qqHi3/ANPF1QB+eJJBIBNJub16UHqaSgD98f8Ag2FJH/Bc74FY/wCeviH/ANRzU6/1+NV/5Bdz/wBcn/8AQTX+QN/wbDf8pzvgT/118Q/+o5qdf6/Oq/8AILuf+uT/APoJoA/wFqXJpKKAFLMeSa/ra/4M3fiH4B+Gv/BSbx9rfxF1zT9Asp/hpqEEdxqV1FaxNKdY0dgivMyguQpIAPIBPav5JKXJxjNAH+7qP2sP2WP+imeFf/BzY/8Ax6om/av/AGWVJb/hZfhU/wDcZsun4S1/hH5NLk4oA/3802sgYdxmnYHpVHSv+QXbf9ck/wDQRV+gD/OF/wCD3YkftT/BADt4U1Aj/wADhX8W3gnwB48+JOqvoHw80W/1+/SIzPbadbS3UoiQqpcpCrMFG4AnHBIHev7SP+D3f/k6j4I/9inqH/pcK+YP+DML/lK94oH/AFTTV/8A056TQB+SH/BL/wDZ/wDj14A/4KTfADxz488E+INE0PRfiN4XvtQ1C/026trS0trfVbeSWeeeZFjiijjDM7uwCKCSeK/2A/8AhrD9lofL/wALK8KcY/5jNl/8dr51/wCCug2/8Eqv2k8cf8Wv8W/+mi6r/EZLMDwe9AH1n+3zqVhq/wC3X8atW0ieO5tLrx54jmhmhcSRyRvqdwyOjrlWVgQQRwRyK8t8K/s//HnxxoUHibwV4J1/WdNuSwiurHTbq4gkKsVbZJHGVO1gynB4IxXjlf67P/Bq0B/w47+EXvdeJP8A0/6hQB/k3+OvhP8AFH4YfZf+Fl+G9V8O/bvM+z/2pZTWfneXjzPK85F37dy7sZ27h61g+E/B3izx3rkfhvwRpd5rWpTK7R2tjC9xMwRSzFY4lZiFUZPHQV/ej/wfNcH9l4jj/kdv/cBX4g/8GoH/ACmz+HI/6hXiH/003NAH4iH9lH9qkkk/DXxUT/2Br3/4zSf8MoftUf8ARNPFf/gmvv8A4zX+7tRQB/hEf8Mn/tT/APRNPFX/AIJr3/4zX+kd/wAGoXjbwd+zn/wTBv8A4f8A7Qer2XgTXJPG+rXa6b4huI9Lu2gltbFUlEF0YpDGxRwr4IJBweK/rpr/ACxP+DyHj/grfpxH/RP9G/8ASvUKAP8ATw8DfF/4UfE+e5g+GvinSPEL2aq066ZfQXZiD5CmQQuxUMVOM9cGvS6/zxf+DHfn4p/tE57aV4c/9H6hX+h1QB//1v7+K/hS/wCDxD9sb9rX9lv4kfAnT/2aPif4q+H0Gsabr8l/H4b1m80tbp4ZrIRNOtpLEJDGHYIWyV3HHU1/dbX+eH/wfEf8lU/Z3/7BXiP/ANH2FAH8e/xq/by/be/aS8HJ8Pf2h/jD418daBHcJdrp3iDXdQ1K0FxGGVJRBczyRiRVdgr7dwDEA8mvTf8Agk9/ylN/Zp/7Kr4N/wDT5Z1+f5+8a+//APgk9z/wVM/ZpJ/6Kr4N/wDT5Z0Af7fFFFFAH+SL/wAHX3/Kbb4jj/qFeHf/AE021fzg1/R7/wAHX3/KbT4jn/qF+Hv/AE021elf8G3v/BFz9lb/AIK9j4yL+0zrPifR/wDhXg8OnTf+EburO283+1v7U8/7R9qs7vdt+xx7NhQjLbt2QFAPk/8A4NtPg78Jfj1/wWI+F3wt+OPhjSfGPhnULfX2utJ1uzhv7Kcw6LeyxGS3uEeJykiK6blO1lDDBANf6QX7YX/BNH/gnT8H/wBkf4pfFv4TfAj4f+GfFPhbwhrmr6NrGleG9Ms7/T9QsrCee1u7S5ht0lhuIJkWSKWNleN1DKQQDX4QftY/8EdP2Yf+DdP4E6x/wV0/Yb1jxL4i+Jnwye1t9K0/xrd2l9osy67cR6Nc/aINPs9PuXK297I0Wy6jxIqlt6gq34YfF/8A4O8v+Cmnxv8AhL4q+C/ivwh8N4dK8X6RfaLeyWmmaqk6W9/BJbTNC76u6rIEkJUsrKCAcEDFAH4zH/grn/wVUz/ycn8UP/Ct1j/5Kr/UP/4J2/8ABO79gX9ob9gb4J/Hv4+fBPwL428c+NvAvh7XfEPiHXfD2nahqmq6pqGnW9zeX19eXMEk9zc3M8jyzTSuzyOzMzEkmv8AHgJYHHSv6iP2dv8Ag7Y/4KTfsy/ALwT+zn4A8JfDq50PwFoWn+HtPmv9M1WS6ktdNto7WFp3j1aJGlKRguUjRS2SFUcAAp/8HZf7PPwF/Zp/4KYeHPh9+zr4K0LwHoU/w/0u9l07w/p9tptq9zJqOpo8zQ2scaGVkjRS5G4qqgnAFfRP/Bn/APsufs1ftQ/tIfGHQP2lfh94c8f2Ol+GrG4s7fxHpdrqkVvK94VaSJLqOVUdl4LKASOM4r9P/wBib9hX4Qf8HU/wku/+Cj//AAUVv9X8K+OvD2qTeAraz+H80Gm6U2mabFDqEEskOpwapObhptSmV2WdUKLGBGCGZv6CP+CXP/BCj9kH/gkh4+8U/EP9mzXfFur33i6wh068TxFeWNzEkNvKZlMQtLG0YMWPzFmcEdAKAPiz/guj+yB+yh+wx/wSt+Kv7VH7Ffwz8LfCP4meFI9HbRPFng7SbPQ9b09rzWrCzuTaahYxQ3MBmtp5oJPLkXfFI8bZR2B/zk3/AOCuH/BVGRGjf9pP4nsrAgg+LNX5B/7eq/0+P+Dnv/lBl8df+uPh7/1I9Lr/ACCrOGK5uooJTkSOqtg4OMgcHH+e3pQBnHqaSv8AUK/4gtf+CVXfxp8UP/Bto/8A8pq/z7v+Cnf7L/w//Yw/b9+KX7LXwqub698O+CNbk06wn1R45bx4URGBneGKGNmyxBKxqPagD+0v/g0a/Ya/Ys/ad/4J4eO/HX7R/wAJPB3j7WrL4i31jBf+IdDsdSuYrVNI0mVYEmuoZHWJZJJHCBtoZ2OMsc/1SD/gkZ/wSrPP/DNfwv8A/CS0f/5Fr8Av+DKf/lGT8RP+yoah/wCmXRq/sNoA/O//AIdF/wDBKz/o2v4X/wDhJaP/APItA/4JF/8ABKsdP2a/hf6/8ilo/wD8i1+iFGMdKAGRokcaxxgBVAAA6ACv8sb/AIOJf+CjP/BQL4Gf8FkfjN8K/gr8cfHvhLwzpUuhiy0nR/EWpWNjbCbQdOmkENvb3CRRh5Xd22qNzszHJJNf6nlfzh/t1f8ABsL+wD/wUF/as8V/tffGnxP4807xN4veza9ttG1DTobFPsVlBYR+VHcaZcSrmO3RmzK3zliML8oAPyc/4NdfCXhT/gqF8BPil49/4KU6ba/tAa54W1+zsNH1D4jRJ4nutPtJrUyyQWk2qC5kgieT52SNlVm+Ygnmvc/+Dl/4LfCD/gmh+wBoP7QH/BOvwtpPwG8dX/jbT9EufEXw+sofDeqTabcWOozzWUl5piW87W0ktvDI8JcozxRsVJRSP3f/AOCXP/BJL9mv/gkj4F8VfDv9mvVvEerWPi7UIdRvG8R3NrcypLBF5KiI2tpaAKVOSGDHPQ4r8bf+DzvI/wCCUHhYnr/wsrSP/TXq1AH+er4y/wCCoP8AwUn+IfhLU/AHj39oD4i63oWt2s1jqGn3/ifVLi1u7W4QxzQTwyXLJJFIjFXRwVZSQQQa+E8DnPrX1d+wt8C/Cf7TX7avwj/Zz8eTXdroXjzxnoXh7UZ7B0juo7XU7+G1maB5EljWUI7FC0bgN1VgCK/0VT/wZd/8Eqxx/wAJp8T+v/QV0fgd/wDmDfz/AENAH6e/sN/8Erv+CZfjD9ij4PeLvFn7PPw21PVdV8EeH7y8vLrwtpM09xcT6bbySzSyPbFnkkdizMxJYkkkk1/C3/wXv/at/ag/YJ/4KmfET9ln9h34i+Jfg98NfDsGiyaV4T8Fard6Dotk97pFpd3TW+n6fLBbQme4mkml2RgvK7O2WYk/QXxG/wCDqr/got+xL8Qte/Yx+E/hX4fXvhb4RajdeC9GuNV07U5r+XT9AlbTrWS7kg1WGJ52hgUytHFGjOSVRRhR/NZ+3r+258W/+Ci/7U3iP9rr442Olaf4m8Tx2Ud1b6LFNBYqLCzhs4jHHcT3MgJihUtulb5iSNo4AB/Zd/wat/8AG1A/HY/8FM/+Mhv+EE/4Rf8A4Rv/AIWT/wAVR/ZH9p/2v9u+wDVftP2b7V9ktvP8rb5vkRb93lpj9Rv+DgH9lz9mv/gn/wD8EwPGn7UH7Cfw+8O/Bn4k6Jf6NBp/irwTpdroGs2sN5qMFvcxw3+nxwXMazQu8UqrIA6MVbKkiv4O/wDglf8A8Fov2qP+CQY8eD9mbRfC+r/8LCGljUv+EktLy5Mf9k/a/IMH2S8tNu77ZJv3784XbtwS31D/AMFAP+Dlb9vX/gpF+zDrX7Jnx18NeBtN8Oa7cWdzcT6Jp+owXqvY3CXEQje41K5jAMiKGzEcjIBB5oA8y/4J5/8ABUr/AIKX+OP2/Pgd4K8aftB/EfV9G1j4geGbK+sb3xRqs1vdW1xqttHNDNFJcskkUiMUdGBVlJBBBr/YmHvX+HX/AMEyv+Ukn7PgH/RS/Cn/AKeLSv8AcUoA/wAfX/gpl/wVE/4KVfD/AP4KQ/tBeAvAn7QPxG0XQ9E+JXiuw07T7HxPqtva2lpbaxdRQQQQx3KpHFFGqoiKAqqAAABX9e3/AAbY/Av4Kf8ABST/AIJ53v7Qv/BQzwjo3x08eweL9T0iPxH4/sYPEeqpp9tb2ckFot7qSXE4gieWRki37FZ3IALHP8DX/BWL/lKb+0t/2VXxl/6fLyvvH/gmx/wcQftwf8Etf2dpv2af2evDvgzVPD9zq9zrTT6/Y39xdi4ukhjkUPbahbRiMLAmAY8jJyTkYAP9Xb4C/sdfslfst3epah+zR8MfCvw+n1hI47+Tw5o9lpb3SwljGs5tIojIIy7FQ+dpY4xk19JV/Kf/AMG4/wDwW8/a2/4K5eM/ir4d/aW0Twro8Hgex0m508+HLS9tmdr6S6SUTm7vrvcAIU27QuMkknNf1YUAf//X/v4r/PD/AOD4j/kqn7O//YK8R/8Ao+wr/Q8r+Mv/AIOq/wDglh+3p/wUY8f/AAZ1n9jPwC3jS18KadrcGqOuo6ZY/Z5LuazaEYv7q3Z9wic/IGxjBxmgD/M8PU19/wD/AASd/wCUpn7NP/ZVfBv/AKfLOvvFv+DYX/gubk4+BUp/7mHw5/8ALOvr/wD4J5/8G7H/AAWQ+CP7fXwP+NHxQ+DMul+GvB/xA8Na1q94dd0Gb7NY6fqltc3MvlQ6jJK/lxIz7Y0Z2xhVLEAgH+qKTgHv1r+Ob9oj/g8V/Zu/Z4/aA8dfADWPg54l1K78DeIdT8Pz3cF/ZpFcSaZdy2jyorLuVXaMsoPIBwa/sZAGcelf4dX/AAU3/wCUkv7Qn/ZS/Fn/AKeLqgD+uP4r/wDBHz4j/wDBzD42uP8Agr18D/GGm/DHw54+WPTbfQNdgmvL6B9CQaZI7y2xEREr25dAo4U4PNd38DmX/gzgXVP+GlR/wuT/AIaM8j+zh4Y/0D+zf+EQ8zz/ALR9t3b/ALR/bcXl7OV8p93Va/b3/g1AA/4clfDj/sK+Iv8A07XNfiB/wfN8H9l7Hp42/wDcBQB3XxU/4LQfDL/g5J8E3f8AwR1+CfgnU/ht4k+KDR3Nr4h1y4hu7G1GgSDW5BJDbgSsZo7Fo0wfldwT8oNfJR/4Miv2piST8cPCpz/1Dr7/AOKr8HP+CAP7U3wF/Yt/4KqfDj9o39pfXx4Z8G6Hb62l9qRtrq7ELXmkXltADDaRTTtvmkRflQgbskgAkf6Svw//AODj3/gjB8VPHmi/DHwH8akv9b8R6hbaXp1sNA8QR+ddXcqwwxeZJpqxoXkYLudlAzkkDmgD+Uv/AIgiP2pP+i3+Ff8AwXX3/wAVX8fP7UXwK1b9l79pT4g/s167fRanffD7xHqnhy4vIFZIriXS7qS0eaNW+ZUkaIsoPIB5r/d/r/EX/wCCuX/KVX9pT/sqHi3/ANO91QB+5/8AwQw/4ONPgr/wSZ/Y91f9mj4hfDfWvFt7qPiq98QLeadd21vEkV1aWVuIisoLlgbVmJ6HcBX9kH/BHr/gvj8JP+CwXxH8YfDf4c+AdY8HTeD9Nt9Tmm1K6t7hJ0nmMIRBCAQVIzk9q/yAskE44r+qX/g1j/4KK/sb/wDBOz4+fFPxn+2T4zXwZpviLw/ZWWnTtYX98Jp4royOm2wtrllIQ5y4UHoCaAP7X/8Ag57/AOUGPx0z/wA8fD3/AKkel1/kE2dwlrcxXDjIjdWwOvBz19f06Zr/AEgv+C7n/Bdv/glL+2N/wSk+LH7Nv7OHxXTxN408Spoy6bpo0bW7Qzm11uwupgJruwhhTZDDI/zyDOMDJKqf82/dgnbkUAf62v8AwSl/4OH/AAj/AMFZ/wBoS9+Bnwa+EOuaFBoumTavq2s6lqFs1raW6OsUa7YkLSSyyyKqRjBIDtnCNXz9+2D+1h/wbz/A79pvxlY/Ff4HaT8WPH1/qcsvibVV8N6Xr23UchJYpLnWJ0XemArJb5RMFeGDLX5a/wDBjtbW2f2oL/y1M0cXgyNHIG4B/wC3SwB64JVcjvgelfjd+zV8INS/aq/aS8IfBKPU2sNQ8d6zBYS6lOhn8p7yQCSdl3q0hAy+0sN5H3l5I/TvDjhLB5lOtUxrtGmk+29/8j4bjTiHE4L2dPC/FI/0Bf8Agkn+2P8AsBftGeG/G3gb9gD4X/8ACrNG8LXFjf6tYwaJpWh2lzc6mk0STpDpU0qSTeXY7JHkVW2iNQSBhfkiL/g6K/YDkKH/AIRL4gqGwcnT9L4HqVGq5474GfTNfaX/AAS8/wCCUXhf/gmYvjlvD3jG68Wv44TTEmNzaJai3/s37XjaFeTd5n2o5zjG0Yr+XX/gqb/wQ70T/gnd+zzZfH7wj8QbjxPA2r2+k3Vnd2KW7KtykrJNHJHMwJRowrIVGd2dwClW6OHMq4exeaVMNJy5JNKG/bU4s2zHOcPgoVrK6vzH9l/wT/ba+GX7V/7Neo/tG/skhvGws4bjy9HMgsLxr23jEjafL5qsILhsqELgxtvRg/lsHr+WC7/4PZ/2Z7G5ktL34G+LYZYnKOj6hZKyMpwVIK5ByCCDyMV7R/wai3t66fHbTjK5tY28NzJGT8qvJ/agdgOgLBEBPUhR6Cv5kf2uP+Dbr/gsr8Qv2rfid48+GvwSe68Pa54t1rUNKmTXdAhWWyur6aW2dY5dRSRAY2U7XVSAQCARXxvFuS08vzKtg6bvGL0/M+p4azOWMwcMRU3Z/q7Ws32i2jnAxvUNg9sjNTYHpVTTo5IdPgilGGSNQfqAM9OKuV82e6fgN/wWE/4L4fCT/gj78SfB/wAOPiP8P9Y8Yz+MNNn1OGbTLm3gSFIJhCUcTAkljzkV+EHxn/b48I/8HaPhWH/gmh+zzoF38JNc8OXKfEGTWfEUqX1pJbaWr6c9qsVptkErtqaOrE7QqMDyVr3H/g6c/wCCTf8AwUB/4KKfH/4W+M/2N/h8/jPTfDmgXtlqEy6lplj5M8t0JUj2393bM+V5ygYDuR0rwn/g2Q/4I2f8FJf2AP8AgoRr/wAbv2u/hq/hDwxe+B9R0iG8bVdIvQ95Pf6dNHF5djeXEoLRwSNuZAg24LAkAgHgXhL/AINdPjz/AMEvfFWmf8FJfHfxS0DxTov7P93D8RtQ0axs7mC61C28MONVltIJZWMaSzpbGON3G1WbLcCvtw/8HuX7LZxj4IeKu/8AzEbL2/2c1/VV/wAFGfhX44+OX/BP743/AAW+Ftj/AGr4m8W+AvEWj6TZiSKD7Re32mzwW8XmzukSb5XVS0jqi5yzADI/y0B/wbE/8Fygx3/AyXucHxD4c+n/AEE+/OO/pQB+0PiD/g0u/aG/bn1++/bZ8K/Frw7oWl/GK4l8b2em3djdyXFnb+IXOpRW8zxsEaSJLgI7L8pYEjiv5XP+Ck37C3ir/gmv+2N4p/Y68ba7aeJdT8LR6fJLqFjHJDBKL+ygvl2JLlhsWcKckgkHFf6Wf7Ov/BwH/wAEif2WP2ffAv7MXx5+LqaB45+HPh7TPC/iLTDomuXJstW0e0isr62M9tp8sEphuIXTzIZHjbblGZSCf5Yv+CrH/BNr9tf/AILR/t0+MP8Ago1/wTP8EyfE34MeOotMh0LxHHfafpIun0iwt9MvVFnq9zZXsflXtrNFmWBA2zcm5CGIB+XH/BGz/giN8Uv+CyKfEb/hWvjjSvBv/CuP7IFx/advNcfaf7Y+3bPL8kjb5f2Jt27rvGOlft9/xBFftSsMj43+Fcdv+Jdfd/8AgVfrh/waj/8ABMX9ub/gnJ/wvpf2zvAp8Ff8JifC39j7tR06/wDtP9nf2v8AasDT7q52eX9qh/1m0NuO3JVsf2DjpQB/AJ+yl/wZ2ftJ/s8ftSfDb4+618YvDWpWfgbxVo/iGe0hsLxJLiPTL6G7eJHZsKzrEVBPAJzX9/Y6VwHxM+Ifg34QfDvxF8WviJe/2b4f8L6bd6vqd35ckv2ezsoWnuJfKiSSR9kcZbbGjM2MKpPB/FE/8HPP/BDMHH/C9IuP+pe8R/8AysoA/wAvT/grF/ylN/aW/wCyq+Mv/T5eV8A5Nf05ftbf8EJP+CrX7bn7VfxN/bP/AGX/AITyeKfhp8XfFmteNfCWsrrGi2Y1HQtfvptR028FteX0F1ALi1nil8qeKOZN22REcFR+Hn7YP7E37Tn7BHxYi+Bf7W/hY+EPFMthDqa2LXdnek2tw0iRy+bZTXEXzNE427wRt5AzkgH9hv8AwY6gH4pftEA/9Arw5/6P1Cv9DvFf54v/AAY7Y/4Wp+0Tj/oFeHP/AEfqFf6HVAH/0P7+KQgHrS0UAFVZSqh2YgYGT9B1J9qtV+f/APwVh/5RZftLH/qlXjL/ANMl5QB91f2rpo5N1FxySHUcfifSv8Qr/gplp2oT/wDBSD9oKaKCRlf4leK2DBTgg6xdYI4r4V3MuSDjBr/cV/4JkAD/AIJtfs9gf9E08J/+me1oA/KL/g1KhuLf/gif8OYZ1MZGq+ITggggHVrnr0+v0r8Rf+D5C2urpv2YVgjaTH/Ca/dBOP8AkA+n+Ff37bV646UuKAP8Bk6Vqw+X7PL/AN8N/hX2D/wT703UI/29fghJPBIFXx94aJLIcAf2pbEk8YwOpyenpX+5LjHFfH3/AAULH/GAvxxH/VP/ABN/6armgD6yXVNMKgi5iI/31/xr/E1/4K2adfT/APBU79pG4hgkkjf4n+LGVlQlWU6vdchh1r84K/25v+CRYB/4JV/s2Z/6Jf4T/wDTPa0Af4lP9k6p/wA+0v8A3wf8KX+ytVHS3l/75P8AhX+/PRQB/gMf2VquMfZ5f++T/hSf2Tqn/PtL/wB8H/Cv9+iigD+Ab/gx7triyh/aeN1HsDL4KOGGOn9vZ6/Wv1i/ZR/4Kf8A/BFj4qftF+CPh38D/wBnf/hHPF2uatb2mj6ofCXhyzFndSH91N9otrt5ogpGd0Ssw4IBr+oa5jLRSKvJYNj64Nf5OGqab8cf2Lf2kpbCR5/Dfjv4cawDE5Qb4LuxlDRzIkoKyRsQGUspjkjYHDI1fqfhlw5RzNYmlObjJJWSbXfe26Pz7jfOa2CnSnCKcet1f7ux/rKOB8uAR05H9a+cP2nE/ZzfwBBbftUaPo+t+E5dRtkaPXLKC+sYbmQmOGWWO4R40wWK+Zt+QNkkLuI/Ff8A4ILf8FF/2pf27Y/i0v7R+r22qnwfFoh04wWcNoUN7/aHnl/JVd2fs8eM8jafWviP4t/tqftD/tDeDLXwn8T9bW70qRo7l7aO3ggV5wCVLFFDYXJKrnB+91UGvkq3DuIweLlhqjtKDW3pc+b468VsNl2XxrQi3KpflTWmm9z+qz4Q/AD9nv4GpfTfAnwR4d8GjVvKN22g6ZaaeLoQ7vJ802scfmBBI+zdnbubHU59eOoWAyDcIGAx94dfzr+c39gT/goPcfCI2nwT+Od403hZyIdP1GUkvpuchY5OMm26BTkmHt8nCfyrf8HH3/BBPx3+zF4/8Sf8FDf2YVn8U/CvxdqE+sa/Ch8+68P3t/KZpJXZeZdPmlkzHNg+SW8uUkbJH8nMKFSNRuo7+bPqfD/jjA53g1PDWjJbx7P/ACP9OBNT04KA1xHnH98f407+09N/5+Iv++1/xr/AXflz35pteefeH+/XDcW90Ga3dZADglTu6c9v5U2e4ht4zLdusa9CWIA+nP41/Ef/AMGRAB/Za+OGeceKtN/9IjX1D/weejb/AMEovCxXj/i5ekf+mvVqAP6zhqWmYGbiI/8AAx/jUD6rpgb/AI+Ivl5+8v6c9ePy61/gPnqaUE460AfZf/BQbTNRk/b2+N8kVvIVbx/4lIIUkEHVLnGDiv8AUA/4NaLu0s/+CIPwks7yRIZBdeIwQ7BSM69f4BBIPNfrZ/wT2/5MF+B//ZP/AAz/AOmq2r/Lm/4OoyV/4LkfF0g4ItfDRH/gg0+gD/XJGp6YRn7REf8Aga/401L+zml8qGdHY9FVgT+X4fzr/AZPWv6Pf+DUDn/gtn8Ogf8AoE+Iv/TTc0Af6a//AAUyX/jW3+0Hu5P/AArTxZ/6Z7qv8Os9a/3Fv+Cmn/KNz9oT/smviz/0z3df4dJ6mgD/AG+P+CTv/KLL9mn/ALJV4N/9MdnX+eJ/weQkj/grfp2OP+KA0b/0r1Cv9Dv/AIJO/wDKLL9mn/slXg3/ANMdnX+eH/weRf8AKW/Tv+yf6N/6V6hQB+gP/Bjt/wAlU/aJ/wCwV4c/9H6hX+h1X+eL/wAGO3/JVP2if+wV4c/9H6hX+h1QB//R/v4ooooA/nC/4Oiv2rf2iv2Ov+CbFj8W/wBmHxdf+DPEUnjTS9Pa/wBOZUlNtNbXryREsrDazRoT9K/zmviB/wAFtP8Agq78VvAWu/C74jfHTxLq/h3xLYXWk6pYzyxmK6sryJoLiGQCIHZJE7I2CDhq/vj/AODyID/h0lp3/ZQNG/8ASPUK/wAsgkgmgB7KVcg8c9/av1T8Cf8ABcD/AIKy/DLwPo3w28A/HTxPpeheHrG30zTrKCaIRW1paRLDBCmYidscaKq5JOB1r8p6KAP9iL/g3H/aO+OX7Vv/AASf8DfGz9orxLeeLfFWo6jrkVzqd+waeRLfUp4YQxUKMIihRx2r91RyM1/OF/wagAf8OS/hwe/9q+Iv/Tvc1/R8BjgUAfiJ/wAHEX7Qvxq/Za/4JJ/Ez42/s++I7zwn4s0e50JbTU7Bgk8K3Os2VvKFZgwG+KR0OR0av87/APZa/wCCy3/BUP8AaD/aa+HXwE+M/wAa/EXiTwd448T6RoGu6TdyxtBf6bqV7Da3lrKqxqTHPBI8bgEfKxxzX+pN/wAFBP2Hvhb/AMFGv2U/Ef7IPxo1HVdK8OeJpLKW5udFkghvUbT7yG9i8t7iG4jAaSFQ+YiSpIBBwR/Mx4+/4NTv2BP2IvAut/tn/DHxv8QdS8T/AAgsLnxtpNpqt7pUljPfaBC2o20V2kOmQyNA8sCrKscsblCwV1OGAB+3f/Dgb/gjb/0b34V/78zf/Ha/U34cfDvwV8Ivh/onwr+G2nRaP4e8N2FvpemWFuCIrWztIlhghjBJISONFVcknA61/mk/8RrP/BTj/onfwv8A/BfrX/y4o/4jWf8Agpx/0Tv4X/8Agv1r/wCXFAH2T/wdO/8ABUD/AIKAfsZ/8FGdA+FH7L3xU1zwT4duvAem6nLYadJGkT3cuoalE8xDIxyyRRqef4a/mq/4f7/8Fkf+jg/Ff/f6H/41Xjn/AAU5/wCCmPxw/wCCrv7Qlh+0n8ftG0LQ9a0/Q7bQI7fw/DdQ2ptrae5uEdlu7m6fzS1y4JEgXaFwoIJP6Hf8G8H/AASK/Z2/4K6fGj4i/Dn9ofXfEWhWXhDRbXUbSTw7PZwSvLPceSwma7tLtSoUcBVU56mgD7o/4N/v+Cvn/BS/9pv/AIK6fCH4G/Hz4yeIPFPhPXH1v7fpd7LG8E4t9C1C5i3qsYJ2TRI4AI5Wv9M7UZpobKaSIlWWNip7ggHnv7djiv4kf2lP+CJP7Lv/AAb2fBLXP+CwX7HniTxT4q+I/wAHRbyaPpXjG4sbrRLhtcuI9CuPtcNhZ2Fy4S21CV4/LuoyJVQsWVWRvydj/wCD0b/gpnqU66fL8PfhiiXBEbkafrOVDHBPOsHt7f0oA/Kj4af8HFP/AAWQ+G/jvSvHR+Nusa8umXKTvpusLDd2N2qn5obiHYpaNxlTsdHGco6sAw/09P2P7r9nz/gqT+xz8L/2y/2gfhJ4U1DWfGOhQXr2+p6daat9lYllkjinu4C4j3qzKvYHGSeT+HX/ABBT/wDBMjH/ACUT4of+DDRf/lPX9Of7H/7L3gX9iz9mjwb+yt8MrzUNQ0DwRp66bY3OqPFJeSRIzMGmeGKGMvlzykarjtW1DEVKUuelJp+WhnVowmuWauvM/Fn9ur/gsB/wSx/4IR/HW3/Z71v4O6lo2seM9AtPEE83w/8AD2iW9rPam5vLSBLpmvNPeSSN4ZioKMqrJ8rZZgM7/gl9/wAFZ/8Agkx/wVj+Omsfs7/s5/BO90XWNB0GbxDNL4j8N6DbWptbe6trRkja0vLt/N33UZVTGF2hiWBAB9p/4Kkf8G+P7H//AAVm+PGiftBftB+KfGOh6xoegweHYYPD11p8Fs9rBdXV2rOt3YXT+aXu3BIcLtCgKDuY/hJ+2R+xp8Nv+DTT4a6f/wAFBv8Agn1qGp+OfF/jjUU+Hl9Y/EKSG+0yLTb6GbVpJoY9Kh0ucXIm0qFVLTtGI3kBQsUZXPE1JSc5Sbb63OWtleGqJKpTi0trpM/q2/a+g/Yj/Yv/AGaPGX7UvxU+Fuj6h4d8Eae2pX1vpeiabLeSRKyoRAk/kRM/zDh5UGO9fzxw/wDB4h/wR8t/B8nw8tvhR8RY/Dz2z2b6YuheHxZtbyqyyQtb/wBtCIxMpKlCNrAkEV+S/wACv+DhT9sX/gtJ8X9A/wCCV/7TPhbwd4e8B/G+6Xw3reo+GLXULbV7a1lUyl7KW9v7y3SXdGBmW3lXB+73r9hP+IKf/gmQenxE+KGP+whov/ynrOVST3Y8NluHou9Gmo+iS/I/gV/4KOeKf+CevxC/aLv/AIi/8E4NK8V+GPBGt7rqbw/4qtLO3Ol3Ttl4bGW0v70y2pzuRZSjRfcy64I/P89eK/06h/wZT/8ABMgdPiJ8UP8AwYaL/wDKev4TP+Cwv7F/wx/4J6f8FGviR+x78INQ1PVvDng59LWzutZkglvpPt2lWd/J5z20NvEcSXDKuI1wgAOWyTB2nkX7LP8AwUY/bg/Yk8P6p4Y/ZP8AiVrHgbT9cuI7q/g02REWeaJdiO4ZW5C/KOnFdF+03/wU+/4KAftl/D+3+E37UnxU1zxt4dtb6PUobDUZEeJLuGOSJJQFRTuVJpFHPR6/cn/g3f8A+CD37KP/AAVx+DfxF+Iv7Q3ibxZoV54Q1q0020j8OXNhDFJFPbGZjKLuyuyWDDC7WUY6jNexf8F/f+Ddz9jj/glL+xVo37SfwA8V+M9b1rUvF1j4fkt/EF1p89qLa6s724Z0W00+1kEge1QAmQrtLZUkg0Afzb/8E1Ph54I+LX/BRH4EfCv4k6bDrHh/xL8QfDWl6nY3AzDdWd3qlvDPDIAQdkkbMjYIODX+smP+CBX/AARv27j+z34VH1hmHp/01r/H6/Zx+Nvir9mb9oDwP+0d4FtrS81vwBr2neIbC3v1d7WW50y6ju4VnSJ4pGiZ4wHCSIxXOGU4Nf1Pj/g9R/4KcM2f+FefC8Ht/wAS7Wumen/IZ/l/KgD86/2pf+CzP/BUX9nz9pv4jfAT4LfGrxH4d8HeCPFGr6BoOlWksS29jpmmXstrZ2sIaNiI4YI0jQEk7VGSa/sr/wCCLf7Cf7In/BUz/gnN4F/bg/4KFeAtL+K/xY8XS6tFrPifXEaS+vE03VLqwtFlZHRf3FrbxQphRhEXqa8Z8Bf8Go/7AX7b/gXRf20vij43+IOm+Jvi/YW3jbV7TS73So7G3v8AxBEuo3MVqk+lzyrAks7LEsksjhAAzucsf6ZP+Cf37D3wt/4Jw/speG/2QfgxqWq6t4d8LyX0ttc61JBNeub+8mvJPMe2gt4jiSZgm2IfKADuIyQD+Bz/AIO6f2A/2OP2Hn/Z8/4ZK+HmleA/+En/AOEs/tX+zEdftf2L+xvs/m72YnyvPl24x981/Jp+z5+0Z8bf2UvinZfGv9nPxHeeEvFenRzxWup2DBZ4kuI2imCkgjDRuQcjpX+vv/wVe/4Irfsx/wDBYA+Ax+0f4i8T6D/wrv8AtT+zh4bubKDzf7X+yed9o+12d3u2/Yk8vZsIy27dkBf5IP8Agth/wbN/sQf8E2/+Ceniz9rT4LeMPHOreINCvtKtoLbXLvTJrNkvr6K2kLrbadbSEqkjFcSL8wGQRxQB/Of46/4Le/8ABWL4m+BtZ+HHj346+JtU0LxDY3GmalZTTRGO5tLuNoZ4XxGDtkjZlOMcGvylYYYg9q+kP2QfhF4e/aA/aw+F/wACPGE9za6T438W6JoF7PZlEuI7fUr+G1leFpEkRZVSRihdHUMASpAIr/RY/wCIKX/gmP8A9FE+KH/gw0X/AOU9AH9B/wDwSd/5RZfs0/8AZKvBv/pjs6/zw/8Ag8i/5S36d/2T/Rv/AEr1Cvo34p/8HQf7dX/BNb4neI/+Cc/wT8GeA9Y8GfAHVLz4caBf65Z6pNql1pnhWZ9Is576S21K3ge6kgtUedooIo2kLFI0XCj76/ZF/wCCe/wd/wCDqD4US/8ABTX9vbVdZ8FeOLC/m8Ex6f4Alt7PSTY6UkdzDK0WqQancfaGe9kDt9oEZATCKQSwB88/8GO3/JVP2if+wV4c/wDR+oV/odV+Lf8AwSo/4Ic/st/8Eg9d8a+I/wBnbxJ4q12fxzBZW18viO5sZ1jSxeZ4zD9ksrQgkztu3FsgDABFftGDmgD/0v7+K/F7/gqz/wAFxv2XP+CQev8Agzw7+0V4c8Va7P44t725sT4dt7GdY0sHhSUTG7vLUqxM67AoYEBskEAH9oa/iO/4O3P+Ce37aX7b3xG+COqfsm/DnVvHcHh7Ttdh1GTTER1tnuZrIwrJvdcFhG5H09qAPPv2vf8AgoT8IP8Ag6f+FUf/AATL/YL0rWfBXjix1CHxpJqHj+G3s9KNhpSSW00Qk0u41Of7Qz3sZRfI2FQxLqQAfzHP/BlL/wAFOCc/8LE+F/8A4MNa/wDlPXU/8EDP2Zfj3/wRz/blvP2tf+CnXha9+C/w3ufC+oaBF4g8QqsVo2pXk9rLb2oaJpD5kkdvMyjHRD7V/aF/w/2/4I3jg/tCeFOP+m03/wAaoA/iSP8AwZUf8FN1GP8AhYfwvz/2ENaz/wCmev5Sfjv8IfEf7Pvxx8Z/ATxhPbXWr+CNd1HQL6azZ2tpLnTLmS1leFpEjcxs8ZKF0RipGVU8D/YgP/Bfb/gjfnH/AA0H4VPTpLNz7f6qv85P9sH/AII7/wDBTn9pj9rX4pftH/AX4MeIfFPgb4geLtb8SeHdasoY2tdR0nVb+a8sbyBmkUmK4t5UlQkAlWGQKAP7sf8Ag1A/5QlfDj/sK+Iv/Tvc1/R7X4U/8G437Ofxx/ZS/wCCT/gX4J/tEeG7zwj4r03UdbludMv1CTxpcalPNEWALDDxurDB6Gv0S/aq/b7/AGOP2Hm0Ifta/ELSvAY8T/av7K/tN3T7X9i8n7QI9qt/qvPh3dPvjHegCh/wUB/bh+Ff/BOT9lPxJ+178Z9N1bVvDnhmSxiubXRYoZr12v7yKyj8tLia3jIEk6l8yjCgkAnCn+Zjx9/wda/sB/tveBda/Yt+Fvgn4gab4m+L9hc+CtHu9VstKjsbe/1+JtOtZbt4NUmlSBJZ0aVo4pHVAxVHIAPtH/BaP9uz9kP/AIKm/wDBOXx1+xF/wT08faX8V/iz4vm0iXR/DOhsz314mnapa3920ayLGuILW3llfJ+6hxzX8aX7Lf8AwRr/AOCoX7Pn7Tnw6+PXxo+CviLw74O8D+J9I8Qa7qt3FGsFhpemXsV1eXUxEhYRwwRvIxAJ2qcZoA/RT/iCl/4KcHn/AIWJ8L//AAYa1/8AKav5XP2jvgd4p/Zj/aC8c/s3+Obi1vNa8A69qPh2/uLFne1ludMuZLWV4GkSORomeMlC6IxUglVOQP8AYN/4f8/8Ebhx/wANCeFf+/s3/wAar/Jl/wCClnxC8FfFz/gop8ePip8NtRi1fw74l+IPiXVNMv4CTFdWd3qdxNBNGSAdkkbKy5HQ0AfEhPJxxmv7ev8AgyJ5/an+N+f+hU07/wBLjX8Qh61/Wr/waX/ttfspfsSftDfFnxT+1b4503wNp+ueHLK1sJ9SZlWeaO8LsibFbkLzzQB/Zl/wc9E/8OMfjr/1y8Pf+pHplf5A9nKttdxXA+by3VsD2Nf6an/BwD/wV6/4JqftO/8ABIr4vfAz4AfGLQPFPizXY9EFhpllJK00/wBn1zT7mXZujUHZDFI5yein2r/MecncV6YPTOaAP9On/iNZ/wCCYo4Hw8+J/wD4L9F/+XNJ/wARrH/BMXGP+Fd/E/8A8F+i/wDy4r/MUr9O/g//AMEaP+Cofx8+GmjfGL4OfBTxF4g8MeIbcXenajaxRNDcQliodN0gJGQeoFAH+sd/wS5/4Kj/AAJ/4Kz/AAJ1r9oH9nzRNe0LR9D1+bw9NB4ihtoLlrmC1tbtnRbS5ukMRS6QAlw24NlQAC3yR/wcIf8ABLj47f8ABWb9j7wr+z7+z5rWgaFrGheMbbxFPN4imuYLZraDT7+0ZEa0trpzJvukIBjC7Q3zAgA/NH/BqV+yF+0z+xZ+wF42+GP7VHgzUPA+vaj8Qb3U7ax1JVSWSzk0rS4FnXa7fKZYZE9cr6V/T5jPWgD/ADb/AIE/8G9f7Yf/AARa+L2gf8FUP2mvFfg7xB4C+CV0PEet6b4YutQuNXubSJTEyWcV7YWdu8paQECW4iXAzuzX7C/8Rq3/AATJ6N8PPif740/RvX/sM+lfuj/wWY+EPxK+PX/BLz41/Bv4OaNceIPE/iDw7Lbabp1oAZriYyxsEQMVBJCk9a/yxk/4IGf8Fi13E/s++KjgjpDFnt/014/I/pQB/s3W0wuLeO4UYEihgD7jNfwlf8FiP+DXr9uz/goV/wAFG/iT+2D8HPGngPS/DfjB9LaztdZvNThvo/sOlWdjJ5yW+m3EQzLbuV2ytlCCcH5R/RnY/wDBe7/gjraWMNpcftBeFEkiRUZTNKCGUYIP7rsanP8AwX4/4I2g8/tCeFP+/s3/AMaoA+Vv+Dd7/gkV+0T/AMEi/gz8Rvhx+0PrvhzXrvxdrVrqVm/h2e7njSKC2MLLKbu0tGVix4Cqwx1IPFfJf/B55kf8EofCx6H/AIWVpHT/ALBmrV+rn/D/AI/4I2/9HCeFP+/s3/xqvw1/4OBP2j/gf/wWX/Yo0X9lT/gl34ks/jZ8RNM8XWPiS60Hw6Wlu4dJtLO9tp7xllEa+XHNd28Z56yDtmgD/O//AGcfgd4n/ab/AGg/A/7OHgi6tLLWvHuv6d4esLi/Z0tYrnU7mO1hado0ldYleQFykbsFzhWOAf6oB/wZWf8ABTYrhfiH8Lz6Y1DWv/lP0r4d/Ya/4JG/8FJ/2SP20vhJ+1R+0h8Htf8ACHw8+G/jLQ/E/iXXr+KMWmmaRpN/DeX17OUdmEVvbxSSuQD8qnHav9Ew/wDBfX/gjhu4/aD8Kn6SzHuB/wA8qAPxI8A/8HXP7AH7EHgXRf2Lfih4I+IGo+JvhDYW3gnV7vSrLSpLCe+8PxLp1zLaPPqkErW7ywM0TSRRuUILIpyo/pk/4J//ALcfws/4KO/speHf2vvgtpmq6V4c8Ty30dta63FBDeobC7lspfNS3muIgDJCxXbK2VwTg5Uf5af7U3/BGj/gqL+0F+058Rvj38Fvgp4j8ReDvG/ijV9f0HVrSGJre/0zUr2W6s7qEmRSY54JEkQkAlWHAr+y3/giz+3V+yJ/wSy/4JzeBf2IP+ChHj3TfhR8WPCM2ry6z4Y1x3jvrJNR1O61C0aRIkkUCa1nimXDfdcd6AP1K/4Kvf8ABav9mT/gj8fAI/aN8PeKNf8A+Fh/2oNO/wCEbt7K4MX9k/Y/P88Xl5Z7d322Py9m/OH3BcDd/Pt+1F/wV2/Z4/4OTPg5qH/BJP8AYn0HxH4Q+IXjqW31Kx1TxtBaWmjRRaHKup3KzS6bd6jcq7wwMsYW2YFyoYqMsPF/+Dj0H/guM3waH/BJY/8AC9x8MD4hHir/AIRnE39lf22dM/s77R53lY+0/YLry8ZB8l/QV8o/8G5H/BJf/go9+yn/AMFYPA3xs/aI+EGv+EfCmm6drcdzqd/FGkET3Gm3EMSsQ7HLSMoHvQB6P+yB/wAGg/8AwUW/Z7/a0+F3x58YePPhxdaT4J8XaJr97BZ32rPcyW2mX8F1MkCyaVGjSskZCBpEUtjLKMkf6MI6UgAx65p2McUAf52P7bX/AAaIf8FEf2lf2zvi5+0Z4J8efDmz0Xx/401/xJYQX19q6XUVrquoz3kKTrHpMkayrHKocI7qGBAZhyfpz9kH/goV8H/+DV/4Uyf8Eyv29tK1jxr44v8AUJvGseoeAIre90ldP1VI7aGJpdVuNMn+0K9lKXX7PsAZMSMSQv8ATD8Q/wDgt1/wSg+E/j/XPhZ8Rvjp4a0jxD4a1C50rVLGeSUS2t7ZytBcQSARkB45UZGwTyK/iO/4L5/szfHv/gsX+3Laftaf8ExPC978Z/hvbeGLDw/Lr/h5VktF1OzmuZri1LStG3mRx3ELEbcYcd80Af2Qf8Epv+C4n7Lf/BXnXvGmgfs6+HPFWhTeB7eyuL9vEdtZQLIt+8yRiA2l7dlmUwNv3hAAVxnJA/aHNfxIf8Gkf/BPf9tP9iL4i/G/Uv2sPh1q3gWDxFp2hRadJqcaoLl7aa9aUR7XblRIhOR3r+28DFAH/9P+/iq5bLleM+vt/iP89asV/nqf8HvWr6tpnxS/Z5XTbqa3D6V4j3CJ2TOJ7DGcEZoA/Wr/AIPHiR/wSX0sE8/8LB0Ycev2PUPfj/8AVX+WlhVIJ6dx7fTNf1f/APBnveXniL/grJqVh4gle+g/4QHWG8u4YypkXdgAdr5GQCfzr/QT/wCCrfhjw3b/APBLf9pS4g0+2SRPhZ4yZWWJAQRol5gggZBFAH+JTyeB9DjvX+4l/wAEyDn/AIJtfs9n/qmnhPpz/wAwe171/h0kkHg1tx+KPE0Maww6jdIiABVEzgADoAM8CgD/AH2sDpX8Av8AwfKDDfswFsDJ8a4/8oP9fqfzr+CL/hLPFX/QTu/+/wA/+NZ99q2q6nt/tK5luNmdvmuz4z1xknGaAP6Ef+DWJtv/AAXD+EQH/Pt4kAzx/wAwG/56+1f6h3/BQkH/AIYF+OG7HHgDxKR2xjS7j8+fbj0Nf4bVpe3thOtzYzPDKvR42KsM8cEc19of8E/fEfiG6/bw+CdndX9xJFL4+8No6NK5VlbVLcMCCcEEcEHqKAPin5xx0pCDn071/vq/8In4W/6Blp/35T/Cv8TT/grbDDbf8FT/ANpG3tkEccfxP8WKqqMBR/a91wAOAKAPz7Cq2O+fbH+f503CkADuPUeuPw/ya/0/f+DNHQtE1L/glP4ouNRs4LiT/hZOrrukjVzgaZpPGSCcV8y/8HtOj6Rpf7LfwSk0y1ht2bxVqAJiRUJH2EcHaBQB/nLnIOM9KbSnrSUAFf7O3/BAb/lDd+z3/wBirD/6Olr/ABia/wBnf/ggTx/wRv8A2esf9CpD/wCjpaAP2AKg9RS4xxRRQBCSMnHJBx/WmMxQ89B7n8zX5Hf8F8J57T/gjr+0FdWrtFKnhWYq6EqwPnRdCORX+NCPFfikcjUrrP8A12f/ABoAo6qD/alz/wBdX7f7Rqj81f742l+E/Cx0y2J021z5Sf8ALFP7o9qvf8In4V/6Blp/35T/AAoA/wAC4ZIHr+Ff1s/8GZOD/wAFWvFAXgf8K11fkf8AYU0nk9cf/q+tfSH/AAe0aZp2lftS/BOPTLeO2V/CmoFhEgQE/bgMnaB2r+Jqzv7/AE6Uz6fPJA5BXdGxU4PUZBHFAH+2z/wVxG3/AIJW/tJE5C/8Kw8WZ/8ABRdf5/xr/EiXPG09OmPf/PFakvibxJPE8E+oXLpIMOrSuQwPGCCeaxtzZzmgD/c2/wCCeuP+GBPgdj/on/hnp/2Crb0r/Lp/4OoQv/D8X4uk5H+jeG+e3/IAsPb9P61/P1H4o8TQxrFFqN0qqAAomcAAdABmsu6vLy9na6vZXmlbG53YsxwMDJPPSgD+/T/gxs5H7UC47eCs8f8AYf8Af0P0/r/f0ORkiv8AAXsdV1TTN39m3Mtvuxu8p2TOOmcEdK0f+Es8Vf8AQTu/+/z/AONAH++xRX+BP/wlnir/AKCd3/3+f/Gj/hLPFX/QTu/+/wA/+NAH3H/wVh3f8PTf2lcf9FV8Zf8Ap8vK/wBDH/gzgB/4dJ6mejf8J/rIHfpaWB6ceuf88ftb/wAEqPD2gX//AAS8/Zuvr6xt5p5vhb4OkkkkiRnd20S0LMzEEkk8knkmv8+X/g8Jvr3w5/wVj0/TvD8z2FufAOjuYrdjEm43d+CdqYGSAAT7UAf6lGSeG46k/wD6xirA7cV/nrf8GQmr6rqnxS/aHTU7qW4CaV4d2iV2fGZ7/ONxOK/0KqAP/9T+/ivzx/bd/wCCWH7BX/BRnV/D2tftm+Al8Z3PhWK5g0t21HU7D7PHdtG0wxYXVsHDmJDlw2MYB5NfodX83/8AwXf/AOC7viv/AII3+Lfhv4c8N/De08eL47tNSuZJLnUpNPNsdPkt0CqEt59+/wA8kklcbe+aAPvT9j//AIIw/wDBNL9gT4sTfHL9kj4aJ4S8VS6fNpb3y6rrF6fstw8byR+Te3lxF8zRId2zcMcHBNfoP8Vfhn4G+N3wu8S/Bj4oWA1Twz4u0q80XV7IySQ/abHUIHtrmHzIXSVBJFIybo2VxnKsDg1/AS3/AAfD/FH7p/Z20k4/6mOf/wCV9B/4Ph/iieD+ztpP/hRzf/K+gD+kwf8ABsN/wQxPP/CiYuf+ph8Rf/LSj/iGF/4IY/8ARCYv/Ch8R/8Ay0r+bT/iOJ+Kf/Ru2lf+FHP/APK+j/iOJ+Kf/Ru2lf8AhRz/APyvoA/pL/4hhf8Aghj/ANEJi/8ACh8R/wDy0o/4hhf+CGP/AEQmL/wofEf/AMtK/m0/4jifin/0btpX/hRz/wDyvo/4jifin/0btpX/AIUc/wD8r6AP6S/+IYX/AIIY/wDRCYv/AAofEf8A8tK6f4f/APBuF/wRf+Fvj7RPib4B+C0VhrnhzULbVNOuhr3iCXybuzmWaGTZLqTxtskRTtdWU4wQRxX8xv8AxHE/FP8A6N20r/wo5/8A5X17L+zl/wAHmPxL+O37QngT4J3nwD0zTofGPiHTNEe7TxBNK0C393HbtKqGxUOYxJuCkjOOtAH96g5ANf4jH/BXL/lKr+0p/wBlQ8W/+ne6r/bnGcDPWv4wv2rf+DO74c/tR/tQfEX9pfUPjtqWjz/EHxNqviSSwj0CGZLVtUu5bswrKb5DIIzLsDFVLYzgZxQB7B/wZi/8oovFH/ZS9X/9Nmk18wf8Hu//ACaz8D/+xq1H/wBIRXzf4x/b71f/AINI9VX/AIJk/Drw1D8b7HxJGPiC2v6ldNoUsU2qMdOazW1hjvlZY10xZBIZQWMhXYNoLfhl/wAFnv8Agv14u/4LEfDLwV8NfE3wytPAkfg3VLjUknt9Ue/NwbiARbGV7aDYBjO4E/SgD5d/4IRfsyfA79sX/gq38KP2cP2j9CXxL4L8SSayNS01ri5tROLXRL+7i/fWkkM6bJ4Y3yki5K4bKkg/6Rv/ABDC/wDBDH/ohUX/AIUPiP8A+Wlf5c3/AATY/bX1P/gnP+2x4J/bL0Xw/F4rufBbX7ppU9w1qlx9u0+5sCGmWOUpsFwZAQhyVwcZr+ta1/4PfvincXMcB/Z50pQ7BSf+EjnPU44H9n8jnoPT8aAP6Q/+IYX/AIIY/wDRCYv/AAofEf8A8tK/iu/4KAf8Fif+Cj3/AATG/bN+If7A/wCw98SH8DfCP4W6tJonhfQV0vSr9bCwiRJFhW61GyurybDOx3TTyMc8nAFf6n46V/Hr+3X/AMGknw8/be/a/wDH37WGqfG7UfDtx461R9Tk02LQ4bhLcsip5azNexs4+UclBQB9d/8ABr1+3j+1j/wUJ/YT8ZfGH9sLxa3jHxHpXjy80a1vGs7Kx8uyi0zTLhIvLsbe3iOJZ5W3FS53YJ2hQP6TxnHNf5+njX9tXUv+DQrVU/4J0/DnQIfjnZeO4h8R5Nb1K4bQpbaW+ZtINktvCl8rqg0lZfNMik+YV2jaGb9bP+CHf/Bxb41/4K9ftTeJP2dPEXwss/A0Gg+FrjxEt/batJftI8F9ZWggMT2sIVWF0W37yRtwAQSQAf0ffHr4E/Cn9pv4QeIPgJ8ctKGveEfFNq1lqenmae3E8DMCUMttJHMmWA5R1Ir8bP8AiGH/AOCGWfLX4Fxdcf8AIw+I+o7f8hT0r9Jf+ChX7VOofsQfsV/Eb9rHS9Gj8Q3PgXSX1OPTppzbpcsjqgjaVUcoDu6hDX8Sp/4PgvimpOP2dtKx6f8ACRT8D/wX+p+lAH4c3f8Awc4/8FxbK6ls7X46SrFC7Ig/4R/w6cKpwBk6XnpVf/iJ6/4Lm/8ARdZf/Ce8Of8Ayrr+ksf8GQnww1If2i37Q+qobj94VHhyE4384z/aA6Z9KX/iB3+F3/RxOq/+E5B/8saAP4of21f+Ci37ZH/BRPxRonjb9svxm3jTUvDtpJY6fM1jYWBht5XEjoFsLa3Vstzl1Y+lfETZyc1+7v8AwXU/4I6+HP8Agjt8WPAnw28OePLnx4njHSLnUnuLnT0sDA1vP5HlqqT3G7IIJJIx6V+ER60AfZ//AATn+FngH45ft/fBD4K/FTTxqvhnxb488O6Pq1kZJIftFlfalbwXEXmQvHKm+N2XdG6uM5UhsV/qcD/g2F/4IY4/5ITF/wCFD4i/+Wlf5g//AASLJ/4eqfs2D/qqHhL/ANPFrX+3GzdQT/npQB+Cv/EML/wQx/6ITF/4UPiP/wCWlH/EML/wQx/6ITF/4UPiP/5aV+DX7Rv/AAeZ/Ez4EftC+PPgfa/ATTNSi8GeItU0JLt/EE0TXC6ddy2wlMYsXCFxHuKhmxnGT1r+q/8A4JN/t46t/wAFK/2D/B37Zet+HIvCNz4pl1ON9LguTdxwf2fqFxYgiZo4iwdYA5ygwWwCaAP4Mv8Ag63/AOCYn7C//BOI/AYfsXeBF8FHxh/wlH9sbdQ1K/8AtP8AZ/8AZH2XP9oXNyE8v7TN/q9u7d82cLj8rv8Ag3x/ZL/Z9/bZ/wCCpPgn9nj9pzw+vijwdq2n61Pdac1zd2gke006eeFvNs5YJhtkRWwrgHGCMV/SP/wfNcH9l7HH/I7f+4CvxB/4NQP+U2fw5H/UK8Q/+mm5oA/sc/bo/wCDcz/gjJ8IP2JPjH8Wfh18GItO8Q+FvA/iDV9LvBruvy/Z7yy02ee2lEc2pPE5SRFbbIrKcYYEHFf5UzY3HHSv94f9pP4OW37RX7O/j/8AZ8vr9tKh8deHNV8PPexxiZrZNUs5bRpljJUOYxIXClhkjGa/izP/AAY7fC0nJ/aI1X/wm4P/AJY0Afy6/Cn/AIOK/wDgsn8Efhd4b+C/wv8AjPLpfhnwhpVnoukWQ0LQZhbWOnwJbW0PmTaa8r+XFGq7pHZ2xlmJya/rp/4Iyfsdfs3f8F8v2Q7r9uT/AIK1+Gx8XfinZ+IL3wvFrj3V3ozLpNhDbz21v9m0ObT7Q+XJdTNvMJlO/DMQFA8g/wCIHf4Xf9HE6r/4TkH/AMsa8r8X/wDBRfW/+DTrWf8Ah158PvC0HxrsL9F8bnxDqN22hzJJq3+ita/ZYo7xSsYsQwfzskucqAAaAP7Af2Iv+CWP7Bn/AATm1TxDrn7GXgJPBdx4rit4dUdNR1K/NxHaNI0KkX93chdhlfmPaTuwc4FfoYvb6etfzhf8EIv+C7vi7/gsf4s+JHhvxH8NrTwIvgSz025jkttTe/N0b97hGVt9tb7PL8kEY3Z3dBiv6QKAP//V/v4r/PE/4PhyR8U/2dwD/wAwrxJ/6PsK/wBDuv8APD/4PiP+Sqfs7/8AYK8R/wDo+woA/lG/4Jwf8E5fjv8A8FRP2hJ/2bP2d77RrDX7fSLnWmk124ntrU29rJDE6h4ILhzIWmUgbAMBuQQBX7tj/gzE/wCCr5GR4p+Gv/g31T/5U1g/8Gb4z/wVu1HPbwBrP/pZp9f6iXi3xd4W8A+F9T8c+OtStdF0TRbWa+1DUL6ZLa0tLS2QyzXFxNKVjihijVnkkdlVVUliACQAf5hn/EGH/wAFX/8Aoafhr/4N9U/+VNH/ABBh/wDBV/8A6Gn4a/8Ag31T/wCVNf6DI/4Kwf8ABLLH/Jy3wr/8LLRP/kyj/h7B/wAEsv8Ao5X4V/8AhZaJ/wDJlAH+fN/xBh/8FX/+hp+Gv/g31T/5U0f8QYf/AAVf/wChp+Gv/g31T/5U1/oM/wDD2D/gll/0cr8K/wDwstE/+TK96+Bn7V/7Lf7T/wDav/DNHxM8K/EP+xPI/tH/AIRrWbLVvsf2nzBB9o+xzS+V5pil8vfjfsbaTtOAD/Ks/bx/4Nof+CgP/BO39l7xF+1v8dde8EXvhjwy9nHdQ6PqN9cXjNfXcVlF5cc2nwRnEkylt0i4UEgEgA/lH/wT4Y/8N9/BAg/81B8M/wDp1t6/1Fv+DqP/AJQdfF5sYP2rw3/6f9Pr/Ln/AOCe/wDyf18EP+ygeGf/AE621AH+5vRRXxB4u/4KZf8ABN/wB4q1PwJ48/aC+G2ia5ot3LY6hp9/4r0e2urS6t3Mc0E8Et0skUsbqUdHUMrAggEUAf54v/B50SP+CrvhjH/RNdI/9OerV/JEScmv6hP+DtH4+/Af9pD/AIKZeHPHn7PfjbQfHehQfD7TLKTUfDupWuqWiXMeo6m7wtNaySRiVUkRjGW3AOpOAwr+e74Jfsx/tI/tMatfaJ+zh8PfEvxBvdMiFxeW/hrSbzVpbeJ22o8yWcUrRqzDaGYAE9KAPC9zDoa0bGZYLmKaX7qOrH6cZx6/TNfWfxN/4J6/t7/BDwNffFH40fA/x/4R8NaX5ZvNW1vwzqmn2Nv50qQRebc3NskUfmSyJGm9hudgoyxAr5GCMzAIucnAC5PXsKAP9Q7/AIjPf+CUQ4Phb4l8f9QjS/8A5bUh/wCDzz/glAeD4W+JX/go0v8A+W1f58//AA6f/wCCpnb9mn4qf+Ebrf8A8h0f8On/APgqZ/0bT8VP/CN1v/5EoA+9f+DiD/gp3+z3/wAFW/2x/Cv7QP7Nen67p2iaJ4MtfD9xFr9tBa3LXUGoahdMyLbXN0hiMd0gBLhshhtwAT+iv/BlQA3/AAU4+Iu7nHwv1H/09aNX8rvxp/Z3+Pv7Nvia38EftF+BvEHgDWru1W+g0/xFpl1pd1Lau7xrOkN5HE7RM8ToHC7SyOM5Uiv6pP8Agyo/5ScfEYf9Uv1D/wBPWjUAf35/8FQP2ZPiD+2X+wB8Vf2XPhVPY2niLxtosmm2E2pSPDaJK7o4aWSKOaRVwp5WNjnt3r/Pf/4gyv8Agq2Pl/4Sj4aj0zq+p/y/sk9BnOPwz3/1GMU0qpOCP8igD+SCH/g8v/4JTadCmn3Hhj4kmSBRGxGk6YRlRg4P9rD09BX9FP7Dn7ZXws/4KA/steFv2u/gnbalZ+F/F4vGsotXiigvEFjez2MoljhmnRcy27lcSNlSCcHgf4Z+rf8AIVuf+ur/APoRr/U0/wCDdb/goT+wL8E/+CNvwZ+GHxm+OPgDwj4m0qLXBe6TrXibSbC/tvO17UZo/Otrm5jlj3xOjrvUZRlYcEGgD8OP+D3UkftT/BDt/wAUnqH/AKXCv4gjzya/ud/4OlfCXib/AIKZfHz4WeOf+Cb+m3f7QOi+GfD95YaxqHw2hk8V2mnXU12JYre7m0cXSW8rpl0jkKsy8gYr+Qr4zfsO/tpfs4+FI/Hf7Qvwg8a+A9DnuUs4tR8ReH9S0u1e5lV5EhWa7t4o2lZIpGVASxVGIGFJAB7P/wAEi/8AlKp+zX/2VDwl/wCni2r/AG5c9T3Gf896/wAP3/gl34t8JfD/AP4KT/s/+O/HmqWmiaJovxG8MX2oajfzJbWtpbW+qW8ks880rLHFDGil5JHYKigkkAV/sDf8PX/+CWXf9pX4V5H/AFOWif8AyZQB/DB+1T/waI/8FPvjZ+1B8SPjN4R8TfDyLSfF3inWNaskutV1JJ1t7+9muIhKiaW6rIEkAYK7AHIDEc1/Z/8A8EUf2Jfi9/wTr/4Jv+BP2Rvjrd6Xe+JvDM+ryXU2jTSz2bC/1O5vIvLknht5GIjmUNmMYbIGRg17B/w9g/4JZf8ARyvwr/8ACy0T/wCTKT/h6/8A8Esf+jlfhXz/ANTlon/yZQB/IJ/wfNf82vY9PG3/ALgK/l0/4Igft0fB7/gnH/wUW8I/tYfHiy1W+8NaFY6rbXEWiwxT3jNfWE1tEUjnnt4yA8iliZAQOgJr+g3/AIPI/wBq79lr9qBv2cv+GafiX4V+In9if8Jf/aP/AAjWs2Wr/Yxc/wBieR9o+xzS+T5pik8vfjfsbbnacfxBk4OAeB0oA/1Zvgl/wdu/8Eyvj58avB/wJ8F+HPiFDrHjXW9P0GxkvNL06O3S61K4jtIXmdNUd1jV5AXKoxC5IBOFP9R46Cv8NL/gnj4m8M+Cf2/fgX4y8Zaja6RpGkfEHwze399ezJb21rbQarbSTTzzSFUjijRS7yMQqqCxIAzX+xd/w9g/4JZ9/wBpX4V/+Flon/yZQB+gFfxTf8HAP/BvH+3J/wAFRP26rT9pX9nfWvB9hoEHhew0Votcv7y2uzcWs91I5CQWNwmwidcEuDkHIA5r+ln/AIewf8Esv+jlfhX/AOFlon/yZR/w9g/4JZdP+GlfhX/4WWif/JlAH4k/8G3/APwRL/a5/wCCSPjb4seIf2m9V8Majb+N7LSLbTx4evLq6dGsJLppPOFzZWoUETrt2luQQQBX9Wgxx9K+cvgf+1z+yj+07eajY/s2fE/wl8Qp9IWOS+j8Na3Yas1qkxZY2nWzmmMYco4QuAGKkDoa+jgelAH/1v7+K/zw/wDg+I/5Kp+zv/2CvEf/AKPsK/0PK/zw/wDg+I/5Kp+zv/2CvEf/AKPsKAPgP/gze/5S3al/2IGs/wDpZp9f6HH/AAVhH/GrL9pb/slfjL/0yXlf54//AAZvf8pbtS/7EDWf/SzT6/0OP+CsH/KLH9pb/slXjL/0yXlAH+IQetJSnqaSgAr+/wB/4MYxkftRZ7f8IT/7nq/gCr+/3/gxj6ftRf8Ack/+56gD93f+DqT/AJQdfF7/AK+vDf8A6f8AT6/y5v8Agnv/AMn9fBD/ALKB4Z/9OttX+oz/AMHUn/KDr4vf9fXhv/0/6fX+XN/wT3/5P6+CH/ZQPDP/AKdbagD/AHN6/wARj/grl/ylU/aU/wCyoeLf/TxdV/tz18s+I/2Gf2JvGPiC+8WeLvg94I1XVdTnkury9vPD2mz3FxPMxeSWaWS3Z5JHYlmZiWYkknNAH+Ffn0Jr+3r/AIMi2/4yn+NyE5x4U07A7/8AH8TwK/u9/wCHe37Av/RD/h//AOEzpX/yNXqfws/Zp/Zx+BmoXWrfBP4f+G/B11fRrDczaHpVnp8k0atuVJGtooy6huQGJAPNAH49f8HPfH/BDL46gf8APHw9/wCpHpdf5BelE/2rbj0lX/0IV/r6f8HPn/KDP46/9cfD3/qR6XX+QVpX/IVt/wDrqn/oQoA/35qKKKAP8xX/AIPWf+UnHw7/AOyX6f8A+nrWKb/wZTf8pN/iL/2S/UP/AE9aNTv+D1n/AJScfDv/ALJfp/8A6etYpv8AwZTf8pN/iL/2S/UP/T1o1AH+nPu+YgnGP5UwsRlmOB/L9ccd6/Kn/guT4y8X/D3/AIJJ/Hjxr4B1W80PWdN8MyzWl/p88ltcwSCaMB4pomV0bBIypBr/ACJj/wAFCv2+sn/i+PxA/wDCm1Xt/wBvNAHydq//ACFbr/rq/wD6EarqGADL1xx+f681AzMzFmOSeSTX+rt/wbgfsa/sg/FP/gi58FfHnxO+FXg/xHrmoR68brUdU0LT7y7nMXiDUoozJPNA8j7I0VF3McKoA4AFAHwJ/wAGRgA/Zb+N/Yf8JTpx9/8AjxNfTP8AwebkD/glJ4Wjbv8AErSSB340zVvr/n61+P3/AAdoeINe/YX/AGh/hN4S/Ylvrj4O6Vrvhu9u9SsvA8r+Hre8uI7wRpNcRaabdJZFQ7VdwWC8A4r5/wD+DV34l/Ef9tj/AIKOeIfhJ+2Z4g1L4ueFLXwFqWpw6L40u5tf0+O+h1DTYorpLXUWnhWeOOaVElCB1WRwCAzAgH8eYRm+UD34zj68+lRsVz0xiv8AY+/4KpfsMfsTeD/+CZf7Qvi7wl8HfBGlatpfw38U3dne2fh7TYLi3uIdKuHjmhljt1eORHVWV1IZSAQQQK/xwMkEkdQaAG4xwetShQME9Pf/ADxX+0L+wd+wd+w54h/Yc+DOv6/8GfAt9f33gXw7cXNzceHdMlmmml0y3eSSSR7cs7uxLMzEkkkk5r/Nh/4OZPhz8PfhP/wWc+KngP4WaDp3hrQ7K28PG307SrWKztIjLodjJIY4IFSNS7szthRliSeSaAPwcGSuM9eg6dcf4VGBuy2P8mv7mP8Agy8/Z6+AXx6H7SY+Ofgfw/40/sr/AIQ77F/bumWuo/ZvP/tvzfJ+0xyeX5nlx79uN2xc52jH7Kf8HPf7IH7Jfwk/4I7eP/HXwp+F3hHwxrdtqegpDqGk6JYWV3GsuqW6OEnghSRQ6EqwDcqSDwaAP8tUA7tqZPPAx37cdOag49a+zf8AgnLoei+KP+Cg/wACPDHiazg1HTdS+Ifhi1u7S6jWaCeCbVrZJYpY3BR43RirqwKspIIINf7Nf/Dvb9gUcf8ACj/h/wD+EzpX/wAjUAf4Y1TKAEye/t6f59a+4f8AgqD4e0Dwj/wUu/aI8KeFLG30zS9M+Jvi20s7O0iSC3t7eDWbuOKGGKMKkccaKFRFAVVAAAAr+9X/AINJ/wBlD9lr41f8EstR8YfGT4a+FfFurr451a2F7rWjWN/ciGO1sWSIS3EMj7FLsVXOAWJA5NAH5/8A/Bj2Afin+0SuPlOleHAfwn1Cv9DyvGvhV+zl+z38Cri9u/gj4D8O+DZdSVEu30PS7TTmuFiLGMSm2ijLhC7FQ2cFjjqa9lwKAP/X/v4r/PD/AOD4j/kqn7O//YK8R/8Ao+wr/Q8r/PD/AOD4j/kqn7O//YK8R/8Ao+woA+A/+DN7/lLdqX/Ygaz/AOlmn1/ocf8ABWD/AJRY/tLf9kq8Zf8ApkvK/wA8f/gze/5S3al/2IGs/wDpZp9f6Wf7V/wN/wCGn/2XPiZ+zQdV/sQfEPwrrPhn+0fJ+0iz/taymsvtHkeZD5vlebv8vzU34K716gA/wjT1NJX9/wB/xAyD/o6L/wAsn/7/AFH/ABAyD/o6L/yyf/v9QB/ADX9/v/BjH0/ai/7kn/3PUv8AxAyD/o6L/wAsn/7/AFfv1/wQ1/4IbD/gi6fiei/FD/hZH/CyP7Fyf7F/sb7GdH+34/5iF953nfbv9jZs/i3fKAYP/B1J/wAoOvi9/wBfXhv/ANP+n1/lzf8ABPf/AJP6+CH/AGUDwz/6dbav9Rn/AIOpP+UHXxe/6+vDf/p/0+v8ub/gnv8A8n9fBD/soHhn/wBOttQB/ub1/l2/8FD/APg5K/4LE/AP9vn42/A74W/FC207wz4O8d+IdF0q1bQNEnMFlYajPb28RkmsnkfZEijc7MzYyxJJNf6iVfxGftc/8GcB/an/AGqviV+00f2jP7C/4WF4o1bxJ/Zv/CIfavsn9qXkt39n8/8AtuLzfK83Z5nlpuxu2rnAAP1V/wCDaH9vP9qT/gon+wDr/wAc/wBrfxEnibxPY+NtQ0eG6jsrSwVbKCw0+eOPyrKKGM4kuJDvK7ucE4UV4Z/wdEf8FKP2x/8Agm38Bvhd44/Y78Ux+FtS8Sa/eWGoSyWFjqAkghtRKibb6GdU+bnKgEjg1+Sp/b/P/Boq3/DsT/hEv+GhG8Sf8XEHiU3/APwink/2p/xLfsX2D7PrG/yv7L8zz/tK7vN2eWoj3N+IX/Bbn/g4D/4fH/C7wP8ADVvhKfhz/wAIbqtzqf2j+3v7X+0efAIfK2f2bZeXtxu3bnznGBQB9k/8E2P+CrP7dH/BaT9tbwT/AMEz/wDgo34wi8dfBj4mtfx+I9Dh0yw0lrpdJ0+51izC32mW9reReXe2UEp8qZNwTY5aNmB/rRi/4NY/+CIEMwmh+Ed1vRtwP/CSa91HI/5f/wCnpX8Cv/BsOAf+C53wKHbzfEI/D/hHNTr/AF+bqV7eCW5flYwWA9doz7/5+lAF4dK/zQ/+CuH/AAcRf8Fcf2Wf+Ckvxh/Z8+CHxLg0jwl4S1+Wx0yybQdGuTDAkaMFM1xZvM+C33mYntk19hD/AIPm8DH/AAy7/wCXt/8AeCv4yf2+v2qx+3H+2P8AEP8Aa3/sD/hF/wDhO9VfU/7L+1fbRab0VfL+0+Tb+aRtzu8pPpQB/dJ/wRx/Zg+C3/Bxv+zV4g/bS/4K+aS/xO+IvhLxLceCtK1O3uZ9BSLRbSzs9RhtjbaK9lbuVutQuZPNeJpT5m0uVVAv9HP7Dn/BGD/gnP8A8E4vipqPxo/ZA8Cz+GPEesaVJol1cy6tqd+HspZ4Lh4vKvbqeNSZbeJtwXcNuAcFs/iN/wAGVKgf8EyviKDj/kqGof8Apl0ev2D/AOC1n/BV4/8ABH39mXw9+0aPAX/CxP7e8UW/hv8As4ap/ZJi+0WV5eef5/2O93bfsmzy/LGd+7cMYYA/R39of4AfCn9qT4KeJP2e/jjp7at4S8W2hsdTs1nmtjLAzBiomgeOVPmA5Rga/E7/AIhW/wDgh0eT8Ibv/wAKTX//AJYV+b/7A/8Awd0n9uP9sj4ffslD9n3/AIRY+PNVTTP7V/4Sv7b9l3IziT7P/Y1v5o+X7vnJ657V/Z6owoHpQB/PF/xCtf8ABDn/AKJDd/8AhSa//wDLCv2T/ZX/AGW/gp+xX8CNA/Zk/Zx0l9C8F+GBcjTrF7me7aEXdzLeTAz3LyzPummkf53OMhRhQBX0XX8fP/BT/wD4Otf+HcX7c3jv9i//AIUL/wAJifBT6cv9s/8ACUf2f9pF/p1rqGfsv9kXPl7Bc+X/AK592zdxnaAD90P26f8AgkJ+wF/wUm8W6D45/bG8Fy+KNS8NWcljp8seq6jYCO3lk81122VzAr5bncwJHY1/N9/wV/8A2QvgB/wbu/su6X+3N/wSP0Z/hn8Tta8R2ng291W5urjXVfRtQtru9uIPsusyXlspaewt3EqxiQBCoYKzA/tp/wAEQ/8AgsjJ/wAFj/hd44+Jg+HP/Cuv+EN1W30w239r/wBr/aftEPneZ5n2Kx8vbjG3a+euR0r0/wD4LN/8EtT/AMFdf2U9K/Zj/wCE6/4V9/ZviW08RDU/7M/tbf8AZbW7tvI8j7XZbd32rd5nmnG0jac5UA/ga/ZT/wCC+H/BU39vX9p74c/sP/tS/EWDxF8M/jH4l0rwV4s0tNE0iya90XXryLT9QtVurOziuYDNbTunmwyJLHu3IysA1f2cH/g1c/4Id9D8I7ocf9DHr3X8dQ7Yr8Jh/wAGrw/4JYf8bM/+F7f8J1/wz1/xcj/hGx4XGl/2v/wi+dV+wfbv7Wu/sv2r7P5Xn/Zp/K37/Kk27S0f8HzQBP8Axi6Mnr/xW3/3goA/vJ+HHgDwr8J/h5oPws8CWxstD8Nada6Vp1uXeUxWlnCsEEZkkZnfbGijc7Mxxkknmvye/az/AOCCP/BLP9uD4961+0r+0t8PLjX/ABnr6Wsd7eprWrWayLZ28VrDiG1u4oV2wxIuVQZ6nLHNfzMf8RzY/wCjXf8Ay9v/ALwV/XL/AMEr/wBvT/h5j+w/4R/bOHhX/hCT4ql1KL+x/t39pfZ/7P1C4sSftX2e18zzBbiTHkrt3becbiAfyNf8FrQf+DZ0/DMf8EZf+LWf8Ls/tn/hMPtP/FQ/bv8AhGjYnTCv9t/bvI8j+1LvPkeX5gk/ebtibfjD/glz/wAFJv2x/wDguf8Atl+Hv+Cb/wDwU48UR/ED4PeLrXUL3VdFg0+x0Z5rjSLSW/s2F5pUFpdJ5dxDG5VJVDY2sCpIP9Y//Bcn/ghpJ/wWfPwvB+KX/Ct/+FbnWumif2x9s/tj7B/1ELHyvK+wnu+7f/Dty34Df8ObT/wbD/8AG4f/AIWN/wALv/4V8f7M/wCES/sf/hGvtf8Ab3/Er8wakb3VfK8g3Pm7fsj+Zt2ZTO4AH64/tIf8G+f/AASd/Yy/Z48fftg/s5/DefQ/iD8KPDmqeMfDGovrusXa2Ws6FaS3+n3Bt7q9lgmEVzBHIY5o3ifbtdGUla/izP8AwdSf8FxQcf8AC3bTj/qW9A/+QK/Wz9pr/g8vH7RX7N3xC/Z7X9m8aP8A8J34a1bw79v/AOEvNyLX+1LOW088w/2JD5vl+Zu2eYm4DG5eo/h1Y/Mdp47UAf6sH7LX/BAP/glX+3X+zH8Of23f2nfhxceIPiV8Y/C+keOPFmqR63q9kl9rniGyi1LUrlba0vIreATXVxJIIoY0ijDbURVAA/AT/grr+2l+0b/wb2ftV2/7Bf8AwSa1xPht8LrzQrTxTNpFxaWuuO2rajNcW9zOLrWI726w8drCvliURqUyqgls/wByP/BJ7/lFl+zT/wBkq8G/+mOzr8X/APgsh/wbUJ/wVn/a5t/2pm+NX/CAfZvD9noZ0z/hHP7VyLSW4l877R/alnjf55Gzyjjbncc4AB4D/wAGtf8AwVm/bw/4KU+PPjJov7ZXjGPxTa+EdP0WfTBFpunaf5El3LeLMSbG2gL71hT75IGMjrX9jtfzu/8ABDz/AIINL/wRo8VfEXxL/wALW/4WR/wntpp1sYf7C/sf7IdPkuH3Bv7QvjL5nn4x8m3b1bPH9EIzxk0Af//Q/v4r/PD/AOD4j/kqn7O//YK8R/8Ao+wr/Q8r+Cr/AIPMf2cv2g/jr8TfgJefBLwJ4h8Yw6bpniBLt9E0y7v1t2lmsSgla2jcRlwrFd2M4OM0Afzs/wDBuB+3f+zV/wAE7P8AgoNe/H/9qzWZ9D8MTeEtS0lLm3tLi9f7Vc3FpJGpitkkfBWFzkrgYHPNf3e/8RXv/BEzjd8RdVyP+pd1b/5Gr/MIP/BPn9v0fL/wpD4gcH/oWdV/+RqZ/wAO9/2+v+iH+P8A/wAJnVP/AJGoA/0+/wDiK+/4Imf9FG1b/wAJ3Vv/AJGo/wCIr7/giZ/0UbVv/Cd1b/5Gr/ME/wCHe/7fX/RD/H//AITOqf8AyNR/w73/AG+v+iH+P/8AwmdU/wDkagD/AE+/+Ir7/giZ/wBFG1b/AMJ3Vv8A5Go/4ivv+CJf/RRdV/8ACd1b/wCRq/zBP+He/wC31/0Q/wAf/wDhM6p/8jUf8O9/2+v+iH+P/wDwmdU/+RqAP7df+C8v/BwD/wAEwP26P+CXfxC/Zk/Zw8aahq/jDxBcaLJZWk2j6jaRyLZ6ra3cxM1xAka7YoWbBYZIAGc1/EZ/wT5GP2+/ggP+qg+Gv/Trb0D/AIJ9ft+qQV+CHxAGOn/FM6r/API1fV37B37B/wC3D4d/bh+DXiDxB8GvHNjY2Pjnw7cXNzceHdSihhhi1O3d5JHe3CoiKMsxwMA80Af7RFfgb8Z/+Dl//gkN8APjB4q+BPxO8e6nZ+JPBmr3uh6rbx6FqkyxXthO9vcRrJHbsjhZY2AZSVYDIJFfvkK/xvv+Cp/7DX7bHjD/AIKa/tC+LfCPwe8cappWp/EnxTd2V5aeHtSnt7iCXVbl45YZY7cpJG6kMjqSrKQQSDQB+5H/AAVp/Y7+PX/Bxz+0zpv7eP8AwSf0uHxx8NNF8P2vgu71DUrmHRJl1jT7m6vbiEW2pNbzMqwX9uwlVShLFQ2VYD8v/wDiFD/4LbMM/wDCudK5H/QxaT9f+fmv7HP+DRX4QfFj4K/8Ew/EvhL4yeF9X8I6rL8Q9UulstZsp7C5eBtO0tVlEVwiOUYoyhguCVIHINf1ODpzQB/nVf8ABDj/AIN7v+CpH7Ev/BUr4WftO/tE+CtP0jwf4Wk1dtRu4NZ066kjF3o19Zw7YYJ3kfdNNGp2g4BJPANf6I2qqP7LuQf+eT/+gmr4VQSQOvNZWqhmsLhATzG4wBk8j0HOfT196AP8B088mv3U/Zw/4Ny/+CsP7VnwP8NftEfBTwNp+peFPFlmt9pl1Lrem27yQMxAYwy3CSIcqeCufxr87D/wT3/b6yf+LHePx/3LOq//ACNX+up/wQ48H+L/AIff8ElfgR4J8e6VeaHrOneGYYbux1CCS2uYJBLKdksMoSRG5BIYZoA+Lv8Ag2b/AOCev7Uv/BNj9h/xh8FP2ttEttA8Q6v45vNbtoLa9t75Gs5dM022RzJbSSICZLaUbSwIwCRgij/g5m/4J6ftS/8ABST9h7wf8Ff2StEg17xFpHjmz1u4t7m8trFVsodM1K2eQSXUkaEiW4iGwMWIOegNf0Z7R6UYFAH+Xf8AsR/8ES/+CiP/AASn/ay8C/8ABRP9tXwnZeHfhV8JNTTXPE2p2uqWOozW1iitG0kdpZyyXExDSD5Y42Y9cYr+tNf+Dr7/AIImYH/FxtW/8J3Vv/kavt//AILj+DvFvxB/4JM/HfwV4C0q71vWdR8Myw2lhYQSXNzPIZYiEjhiDO5wDwBX+ROf+Ce/7fWePgf8QP8AwmdU/wDkagD/AE+v+Ir7/giZ/wBFG1b/AMJ3Vv8A5Gr/ADr/APguL+1T8Fv22v8AgqV8U/2nv2d9Qm1bwb4pk0g6ddT281pJJ9k0awtJd0M6pKuJ4JFG5RkAEcYr5U/4d7/t9f8ARD/H/wD4TOqf/I1KP+CfH7fY4HwP+IH/AITOqf8AyNQB/T1/wbB/8Fhv2DP+CZnwK+KHgX9r3xPd6FqPifXrK+0+O10y9vxJBDamN2ZrWKQKQx6HBr+n/wD4ivv+CJnf4jat/wCE7q3/AMjV/mDf8O+P2++n/Cj/AIgcf9Szqn/yNSf8O9/2+v8Aoh/j/wD8JnVP/kagD/SC/aj/AODgH/gl/wDt/fs1/ED9hX9mDxlf618SPjL4c1PwT4V0+fR9Rs4rnWtftZNP0+GS5uIEhgV7idA0srqiA7mYAEj+Pw/8Gn//AAW0ycfDnSsf9jFpP/yTXzv/AMEsv2Gf22vCX/BTD9nrxX4t+D3jjStK0v4keFru8vbvw/qUFvbW8Oq2rSTSyyW4SOONRuZ3IUAZJxX+x+pBUEdMUAf5I/8AxCf/APBbX/onOlf+FFpP/wAk1/oXf8EHP2Rvjp+wt/wS5+Hv7MX7SOmw6R4w8PT6097awXMN3HGt5q13dwkTQPJGxMUqtwTgnBwRX7GUmAeooA/N7/goF/wVc/Yo/wCCYp8Jf8Nh+I7vw+fHH9of2QLbTru/83+zPs32nd9ljk8vb9qixvxu3HGQDj+ef/gpn/wUy/ZC/wCC8X7Ievf8E0/+Cauv3PjH4u+MbmwvtL0q+sLrSIJoNIuo7+7Zry/igt08u3gkYBnBYgKuWIFeOf8AB57+z38ffjvJ+zcfgd4I8QeM/wCyj4w+2f2Hpl1qH2YznRPK877NG/l+Z5b7C2N2w46Gvxs/4Ni/2Qf2s/hJ/wAFiPh/44+K/wALfFvhnRbbTdfSa/1fRb+ytYml0u4jRXmngRFLMQqgnknAoA+OPiv/AMGy3/BYD4LfCzxN8ZfiF4B02z8P+EtLvNa1OePXtLmeKzsIXubh1jjuCzlY42IVQSSMAZr8AHADkD1/z6V/uS/8FFtD1vxR/wAE+fjv4b8N2c+o6lqHw88T2traW0bSzXE8uk3KRxRRoCzvIxCqq5JJAHNf4zJ/4J7/ALfWf+SH+P8A/wAJnVP/AJGoA/2OP+CTv/KLL9mn/slXg3/0x2deB/twf8Fyf+Ccn/BO340R/AL9qvxde6H4nm0631Zba30m/vUNpcSSRxv5tvC6ZLRMCu7IxX0p/wAEv/D2v+Ef+CaP7O/hTxXY3Gl6ppnwy8JWl5Z3cTwXFvcQaNaRywzRSBXjkjdSrowDKwIIBFfwWf8AB2p+yn+1J8Zv+Cpen+MPg78NvFXizSU8DaTbm90bR72+thMl1fFozLbwugcBgSu7PI4oA/uF/YF/4K5fsM/8FNNY8TaH+yB4mu9euvCMNrNqa3Om3lh5SXrSJCVN1FEHLNC+QpJG3nGa/TMEHGO4r+Cz/gzS/Z0/aH+BHxL+Pd58b/AniHwdFqWmeH0tH1zS7vT1uGimvjIIWuY4xIVDDcFBIyM4r+9QEHp3oA//0f7+KTaM5xzS0UAFFFFABRRRQAUUUUAFGKKKACkwM5paKAEwD1paKKACkwPzpaKACjAoooAKKKKADFFFFABRRRQAUUUUAJgZziloooAKKKKADFIABwBS0UAJgZzS0UUAFGKKKAEwB0paKKAP/9k=" alt="QR PromptPay" onerror="this.style.display='none';document.getElementById('qr-fallback').style.display='block'">
+        <div id="qr-fallback" class="qr-placeholder" style="display:none">
+          <div style="font-size:40px">📷</div>
+          <p>วางรูป QR Code<br>PromptPay ของคุณที่นี่<br><small>แก้ src="" บรรทัด qr-image</small></p>
+        </div>
+      </div>
+      <!-- ✏️ แก้ชื่อและเบอร์ -->
+      <div class="promptpay-name">กสิกรไทย ชื่อบัญชี พลอยรุ้ง สมกูล</div>
+      
+      <div class="payment-note">
+        ⚠️ <strong>โอนให้ตรงจำนวน 299.00 บาทพอดี</strong><br>
+        หลังโอนแล้ว อัปโหลดสลิปด้านล่างแล้วกด "ยืนยัน"
+      </div>
+    </div>
+
+    <div class="slip-area" onclick="document.getElementById('slip-file').click()">
+      <input type="file" id="slip-file" accept="image/*" onchange="previewSlip(this)">
+      <div class="slip-icon">📸</div>
+      <div class="slip-title">อัปโหลดสลิปการโอนเงิน</div>
+      <div class="slip-sub">คลิกเพื่อเลือกรูปจากมือถือหรือคอม</div>
+      <img id="slip-preview" alt="preview">
+    </div>
+
+    <button id="submit-btn" class="btn-submit" onclick="submitOrder()">✅ ยืนยันการชำระเงิน</button>
+    <p class="form-note-small">🔒 ข้อมูลปลอดภัย — ทีมงานจะตรวจสลิปและส่ง E-book ให้ทาง LINE</p>
+  </div>
+</div><!-- END page-order -->
+
+
+<!-- =====================================================
+     PAGE 3: THANK YOU
+===================================================== -->
+<div id="page-thankyou" class="page thankyou-page hidden">
+  <script>if(typeof fbq!=='undefined'){fbq('track','Purchase',{value:299,currency:'THB'});}</script>
+  <div class="thankyou-card">
+    <div class="thankyou-icon">🎉</div>
+    <div class="thankyou-title grad-text">ได้รับสลิปแล้ว!</div>
+    <div class="thankyou-sub">
+      ขอบคุณที่ไว้วางใจ Hook Lab 🙏<br>
+      กำลังตรวจสอบยอดเงิน รอสักครู่นะคะ
+    </div>
+
+    <div class="delivery-box">
+      <div class="delivery-title">📲 ขั้นตอนรับ E-book</div>
+      <ul class="delivery-steps">
+        <li>เพิ่มเพื่อน LINE OA <strong>Hook Lab</strong> ด้านล่าง</li>
+        <li>ทักแชท ส่งสลิปมาในแชท</li>
+        <li>ทีมงานส่ง E-book ทั้งหมดให้ทันทีที่ตรวจสลิปผ่าน ✅</li>
+      </ul>
+    </div>
+
+    <!-- QR เพิ่มเพื่อน LINE OA -->
+    <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:24px;text-align:center;margin:20px 0">
+      <div style="font-weight:700;font-size:16px;margin-bottom:16px">➕ เพิ่มเพื่อน LINE OA Hook Lab</div>
+      <div id="line-qr-box" style="display:flex;justify-content:center;margin-bottom:8px">
+        <div id="line-qr-canvas" style="border-radius:12px;overflow:hidden;display:inline-block;background:#fff;padding:8px"></div>
+      </div>
+      <div style="margin-top:16px">
+        <a href="https://lin.ee/8ZVlndu" class="btn-line" target="_blank" style="display:inline-block;margin-top:4px">
+          💚 กดเพิ่มเพื่อน LINE OA
+        </a>
+      </div>
+    </div>
+    <script>
+    (function(){
+      var s = document.createElement('script');
+      s.src = 'https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';
+      s.onload = function(){
+        new QRCode(document.getElementById('line-qr-canvas'), {
+          text: 'https://lin.ee/8ZVlndu',
+          width: 200, height: 200,
+          colorDark: '#06C755',
+          colorLight: '#ffffff',
+          correctLevel: QRCode.CorrectLevel.H
+        });
+      };
+      document.head.appendChild(s);
+    })();
+    </script>
+
+    <div style="background:#020d1f;border:1px solid var(--accent)33;border-radius:var(--radius-sm);padding:16px;text-align:center;font-size:15px">
+      💬 หลังเพิ่มเพื่อนแล้ว ให้พิมพ์ในแชทว่า<br>
+      <span style="font-size:20px;font-weight:900;color:var(--accent-light)">โอนแล้ว</span><br>
+      <span style="color:var(--muted);font-size:13px">พร้อมแนบรูปสลิปมาด้วยนะคะ</span>
+    </div>
+  </div>
+</div><!-- END page-thankyou -->
+
+
+<!-- JAVASCRIPT -->
+<script>
+// ---- COUNTDOWN TIMER ----
+(function(){
+  const KEY = 'ghostad_cd_end';
+  let endTime = parseInt(localStorage.getItem(KEY) || '0');
+  const now = Date.now();
+  if(!endTime || endTime <= now) {
+    endTime = now + 60 * 60 * 1000;
+    localStorage.setItem(KEY, endTime);
+  }
+  function update(){
+    const left = endTime - Date.now();
+    if(left <= 0){
+      document.getElementById('cd-h').textContent = '00';
+      document.getElementById('cd-m').textContent = '00';
+      document.getElementById('cd-s').textContent = '00';
+      document.getElementById('sticky-timer').textContent = '⏰ หมดเวลา!';
+      return;
+    }
+    const h = Math.floor(left/3600000);
+    const m = Math.floor((left%3600000)/60000);
+    const s = Math.floor((left%60000)/1000);
+    const fmt = n => String(n).padStart(2,'0');
+    document.getElementById('cd-h').textContent = fmt(h);
+    document.getElementById('cd-m').textContent = fmt(m);
+    document.getElementById('cd-s').textContent = fmt(s);
+    document.getElementById('sticky-timer').textContent = `⏰ ${fmt(h)}:${fmt(m)}:${fmt(s)}`;
+  }
+  update();
+  setInterval(update, 1000);
+})();
+
+// ---- NAVIGATION ----
+function goToOrder(){
+  document.getElementById('page-sales').classList.add('hidden');
+  document.getElementById('page-order').classList.remove('hidden');
+  document.getElementById('sticky-buy').classList.remove('visible');
+  window.scrollTo(0,0);
+  if(typeof fbq!=='undefined') fbq('track','ViewContent');
+}
+function goToThankyou(){
+  document.getElementById('page-order').classList.add('hidden');
+  document.getElementById('page-thankyou').classList.remove('hidden');
+  window.scrollTo(0,0);
+}
+
+// ---- SLIP PREVIEW ----
+function previewSlip(input){
+  if(input.files&&input.files[0]){
+    const r=new FileReader();
+    r.onload=function(e){
+      const p=document.getElementById('slip-preview');
+      p.src=e.target.result;p.style.display='block';
+    };
+    r.readAsDataURL(input.files[0]);
+  }
+}
+
+// ---- CONFIG ----
+const SERVER_URL = 'https://refract-radiator-walmart.ngrok-free.dev';
+
+// ---- SUBMIT ORDER ----
+async function submitOrder(){
+  const slip = document.getElementById('slip-file').files[0];
+  if(!slip) { alert('กรุณาอัปโหลดสลิปการโอนเงินก่อนนะคะ'); return; }
+
+  const btn = document.getElementById('submit-btn');
+  btn.disabled = true;
+  btn.textContent = '⏳ กำลังส่ง...';
+
+  const order = {
+    id: 'ORD-GHOST-' + Date.now(),
+    date: new Date().toISOString(),
+    product: 'ตั้งค่าแอด Facebook กันแชทผี',
+    amount: 299,
+    status: 'รอตรวจสอบ'
+  };
+  const orders = JSON.parse(localStorage.getItem('ghostad_orders') || '[]');
+  orders.push(order);
+  localStorage.setItem('ghostad_orders', JSON.stringify(orders));
+
+  try {
+    await fetch('https://hooklab-c0683-default-rtdb.firebaseio.com/orders.json', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(order)
+    });
+  } catch(e) {
+    console.warn('firebase save failed:', e.message);
+  }
+
+  try {
+    await fetch(SERVER_URL + '/notify-slip', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ orderId: order.id })
+    });
+  } catch(e) {
+    console.warn('notify-slip failed:', e.message);
+  }
+
+  btn.disabled = false;
+  btn.textContent = '✅ ยืนยันการชำระเงิน';
+  goToThankyou();
+}
+
+// ---- FAQ TOGGLE ----
+function toggleFaq(el){
+  el.closest('.faq-item').classList.toggle('open');
+}
+
+// ---- STICKY BAR ----
+window.addEventListener('scroll',function(){
+  const hero = document.querySelector('.book-wrap');
+  if(!hero) return;
+  const sticky = document.getElementById('sticky-buy');
+  if(hero.getBoundingClientRect().bottom < 0){
+    sticky.classList.add('visible');
+  } else {
+    sticky.classList.remove('visible');
+  }
+});
+</script>
+
+</body>
+</html>
